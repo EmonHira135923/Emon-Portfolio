@@ -28,8 +28,9 @@ import {
   SiCodechef,
   SiLeetcode,
 } from "react-icons/si";
+import type { Skill } from "../../types/portfolio";
 
-const SKILLS = [
+const SKILLS: Skill[] = [
   { icon: <SiC />, label: "C", color: "text-blue-400" },
   { icon: <SiCplusplus />, label: "C++", color: "text-blue-500" },
   { icon: <SiPython />, label: "Python", color: "text-yellow-400" },
@@ -60,7 +61,7 @@ const SKILLS = [
   { icon: <SiLeetcode />, label: "LeetCode", color: "text-yellow-400" },
 ];
 
-const SkillCard = ({ icon, label, color }) => (
+const SkillCard = ({ icon, label, color }: Skill) => (
   <div
     className="
     flex-shrink-0 flex items-center gap-3

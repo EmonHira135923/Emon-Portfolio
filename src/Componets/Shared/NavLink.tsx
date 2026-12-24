@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { NavLinkProps } from "../../types/portfolio";
 
-const NavLink = ({ href, children, onClick }) => {
+const NavLink = ({ href, children, onClick }: NavLinkProps) => {
   const pathname = usePathname();
   const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
 

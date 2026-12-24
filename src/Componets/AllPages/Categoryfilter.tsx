@@ -1,18 +1,27 @@
 "use client";
 
+import type { AccentColor, ProjectCategory } from "../../types/portfolio";
+
 // CategoryFilter.jsx
 // ─────────────────────────────────────────────────────────────────────────────
 // Horizontal scrollable pill tabs for switching project categories.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const ACCENT_ACTIVE = {
+const ACCENT_ACTIVE: Record<AccentColor, string> = {
   cyan: "bg-cyan-500/15 text-cyan-300 border-cyan-400/30",
   purple: "bg-purple-500/15 text-purple-300 border-purple-400/30",
   green: "bg-green-500/15 text-green-300 border-green-400/30",
   amber: "bg-amber-500/15 text-amber-300 border-amber-400/30",
+  pink: "bg-pink-500/15 text-pink-300 border-pink-400/30",
 };
 
-const CategoryFilter = ({ categories, active, onChange }) => (
+interface CategoryFilterProps {
+  categories: ProjectCategory[];
+  active: string;
+  onChange: (categoryId: string) => void;
+}
+
+const CategoryFilter = ({ categories, active, onChange }: CategoryFilterProps) => (
   <div
     className="
       flex gap-2 overflow-x-auto pb-1

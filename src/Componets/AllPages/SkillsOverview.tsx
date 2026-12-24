@@ -2,8 +2,9 @@
 "use client";
 import { FiGrid } from "react-icons/fi";
 import { SKILLS_OVERVIEW } from "./SkillsOverviewData";
+import type { Skill } from "../../types/portfolio";
 
-const SectionLabel = ({ icon, text }) => (
+const SectionLabel = ({ icon, text }: { icon: React.ReactNode; text: string }) => (
   <div className="flex items-center gap-3 mb-10 md:mb-14">
     <span className="text-cyan-400 text-xl md:text-2xl">{icon}</span>
     <span className="text-xs md:text-sm font-bold tracking-[0.25em] uppercase text-white/30">
@@ -13,7 +14,7 @@ const SectionLabel = ({ icon, text }) => (
   </div>
 );
 
-const SkillOverviewCard = ({ icon, label, color, desc }) => (
+const SkillOverviewCard = ({ icon, label, color, desc }: Skill) => (
   <div
     className="
       flex flex-col gap-3

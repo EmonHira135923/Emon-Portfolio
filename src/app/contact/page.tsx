@@ -1,9 +1,10 @@
-import AboutPage from "@/src/Componets/AllPages/About";
+import ContactPage from "../../Componets/AllPages/Contact";
 import React from "react";
+
 export const metadata = {
-  title: "About | Emon Hossain Hira Portfolio",
+  title: "Contact | Emon Hossain Hira Portfolio",
   description:
-    "Learn more about Emon Hossain Hira, a Full Stack Developer specializing in React, Next.js, and modern web technologies. Explore my portfolio, projects, and skills.",
+    "Get in touch with Emon Hossain Hira, a Full Stack Developer specializing in React, Next.js, and modern web technologies. Explore my portfolio, projects, and skills.",
 
   keywords: [
     "Emon Hossain Hira",
@@ -26,7 +27,7 @@ export const metadata = {
     title: "Emon Hossain Hira | Portfolio",
     description:
       "Explore the portfolio of Emon Hossain Hira, a Full Stack Developer building modern web applications.",
-    url: "https://emon-portfolio-seven.vercel.app/about",
+    url: "https://emon-portfolio-seven.vercel.app/contact",
     siteName: "Emon Portfolio",
     images: [
       {
@@ -67,8 +68,12 @@ export const metadata = {
   },
 };
 
-const Aboutpages = () => {
-  return <AboutPage />;
+const Contactpage = () => {
+  return (
+    <div>
+      <ContactPage />
+    </div>
+  );
 };
 
-export default Aboutpages;
+export default Contactpage;

@@ -28,8 +28,9 @@ import {
   SiLeetcode,
   SiHackerrank,
 } from "react-icons/si";
+import type { Skill } from "../../types/portfolio";
 
-export const SKILLS_OVERVIEW = [
+export const SKILLS_OVERVIEW: Skill[] = [
   {
     icon: <SiC />,
     label: "C",

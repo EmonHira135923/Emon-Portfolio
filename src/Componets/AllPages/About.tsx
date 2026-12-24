@@ -8,15 +8,18 @@ import {
 } from "react-icons/fi";
 import SkillsMarquee from "./SkillsMarquee";
 import SkillsOverview from "./SkillsOverview";
+import type { ReactNode } from "react";
 
 /* ── Duration calculator ── */
-function calcDuration(start, end = new Date()) {
-  const totalDays = Math.floor((end - start) / (1000 * 60 * 60 * 24));
+function calcDuration(start: Date, end: Date = new Date()) {
+  const totalDays = Math.floor(
+    (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24),
+  );
   const months = Math.floor(totalDays / 30.44);
   return { months, days: totalDays };
 }
 
-function formatDate(d) {
+function formatDate(d: Date) {
   return d.toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
@@ -25,7 +28,7 @@ function formatDate(d) {
 }
 
 /* ── Section label ── */
-const SectionLabel = ({ icon, text }) => (
+const SectionLabel = ({ icon, text }: { icon: ReactNode; text: string }) => (
   <div className="flex items-center gap-3 mb-10 md:mb-14">
     <span className="text-cyan-400 text-xl md:text-2xl">{icon}</span>
     <span className="text-xs md:text-sm font-bold tracking-[0.25em] uppercase text-white/30">
@@ -36,9 +39,18 @@ const SectionLabel = ({ icon, text }) => (
 );
 
 /* ── Timeline item ── */
-const TimelineItem = ({ joinDate, endDate, role, org, desc, current }) => {
+interface TimelineItemProps {
+  joinDate: Date;
+  endDate?: Date;
+  role: string;
+  org: string;
+  desc: string;
+  current?: boolean;
+}
+
+const TimelineItem = ({ joinDate, endDate, role, org, desc, current }: TimelineItemProps) => {
   const { months, days } = calcDuration(joinDate, endDate ?? new Date());
-  const period = `${formatDate(joinDate)} — ${current ? "Present" : formatDate(endDate)}`;
+  const period = `${formatDate(joinDate)} — ${current ? "Present" : formatDate(endDate as Date)}`;
   const label = `${months} month${months !== 1 ? "s" : ""} · ${days} days`;
 
   return (
@@ -78,7 +90,16 @@ const TimelineItem = ({ joinDate, endDate, role, org, desc, current }) => {
 };
 
 /* ── Education card ── */
-const EduCard = ({ level, board, gpa, year, status, institution }) => (
+interface EduCardProps {
+  level: string;
+  board: string;
+  gpa?: string;
+  year: string;
+  status?: string;
+  institution?: string;
+}
+
+const EduCard = ({ level, board, gpa, year, status, institution }: EduCardProps) => (
   <div className="relative p-6 md:p-8 rounded-2xl border border-white/[0.07] bg-white/[0.02] hover:border-cyan-400/20 transition-all duration-200 group overflow-hidden">
     <div className="absolute top-0 right-0 w-28 h-28 bg-cyan-500/[0.04] rounded-full blur-2xl group-hover:bg-cyan-500/[0.08] transition-all" />
     <div className="flex items-start justify-between gap-3">
@@ -116,7 +137,7 @@ const EduCard = ({ level, board, gpa, year, status, institution }) => (
 );
 
 /* ── Tool chip ── */
-const ToolChip = ({ label, sub }) => (
+const ToolChip = ({ label, sub }: { label: string; sub?: string }) => (
   <div className="flex flex-col px-4 py-3 md:px-5 md:py-3.5 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:border-cyan-400/20 hover:bg-cyan-500/[0.04] transition-all duration-200 cursor-default">
     <span className="text-white/70 text-sm md:text-base font-semibold">
       {label}
@@ -163,12 +184,12 @@ const AboutPage = () => {
             in CSE &nbsp;·&nbsp; Future AI/ML Engineer
           </p>
           <p className="text-white/40 text-base md:text-lg lg:text-xl leading-[1.9] max-w-3xl">
-            I'm currently a B.Sc student in Computer Science & Technology with a
+            I&apos;m currently a B.Sc student in Computer Science &amp; Technology with a
             strong foundation in C, C++, Python, and core Data Structures. I
             work with modern web technologies including JavaScript, React, and
             Next.js, while actively advancing my full-stack skills in Node.js,
             MongoDB, Laravel, and Firebase. I have real-world experience from
-            internships and projects, and I'm driven to build impactful
+            internships and projects, and I&apos;m driven to build impactful
             solutions that solve real-world problems. with professional
             experience. Fast learner, problem solver, and driven to build
             impactful real-world projects.
@@ -317,8 +338,8 @@ const AboutPage = () => {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
           <FiZap className="text-cyan-400 text-3xl md:text-4xl mx-auto mb-6" />
           <p className="text-white/60 text-lg md:text-2xl lg:text-3xl font-semibold leading-relaxed italic max-w-3xl mx-auto">
-            "I learn everything the present world demands — so I can build
-            anything the future requires."
+            &quot;I learn everything the present world demands — so I can build
+            anything the future requires.&quot;
           </p>
           <p className="text-white/20 text-sm md:text-base font-mono tracking-widest mt-6">
             — Emon Hossain Hira

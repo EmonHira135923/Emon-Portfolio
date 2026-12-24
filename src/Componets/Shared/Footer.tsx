@@ -13,6 +13,14 @@ import {
   SiHackerrank,
 } from "react-icons/si";
 import Link from "next/link";
+import type { ReactNode } from "react";
+
+interface LinkRowProps {
+  icon: ReactNode;
+  href: string;
+  label: string;
+  hover: string;
+}
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -100,7 +108,7 @@ const Footer = () => {
     { href: "/contact", label: "Contact" },
   ];
 
-  const LinkRow = ({ icon, href, label, hover }) => (
+  const LinkRow = ({ icon, href, label, hover }: LinkRowProps) => (
     <a
       href={href}
       target="_blank"

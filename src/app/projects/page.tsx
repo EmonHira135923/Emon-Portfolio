@@ -1,4 +1,4 @@
-import ProjectsSection from "@/src/Componets/AllPages/Projectssection";
+import ProjectsSection from "../../Componets/AllPages/Projectssection";
 export const metadata = {
   title: "Projects | Emon Hossain Hira Portfolio",
   description:
@@ -90,7 +90,7 @@ const ProjectsPage = () => {
             Portfolio
           </p>
           <h1 className="text-6xl sm:text-7xl md:text-8xl font-black tracking-tighter text-white leading-[0.9]">
-            Things I've
+            Things I&apos;ve
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-400">
               Built

@@ -1,10 +1,23 @@
-import ContactPage from "@/src/Componets/AllPages/Contact";
-import React from "react";
+import { Roboto } from "next/font/google";
+import "./globals.css";
+import Header from "../Componets/Shared/Header";
+import Footer from "../Componets/Shared/Footer";
+import { ToastContainer } from "react-toastify";
+import type { ReactNode } from "react";
+
+const roboto = Roboto({
+  weight: ["100", "200", "400", "700"],
+  subsets: ["latin"],
+});
 
 export const metadata = {
-  title: "Contact | Emon Hossain Hira Portfolio",
+  title: {
+    default: "Emon Hossain Hira | Full Stack Developer",
+    template: "%s | Emon Hossain Hira",
+  },
+
   description:
-    "Get in touch with Emon Hossain Hira, a Full Stack Developer specializing in React, Next.js, and modern web technologies. Explore my portfolio, projects, and skills.",
+    "I am Emon Hossain Hira, a Full Stack Developer specializing in React, Next.js, and modern web technologies. Explore my portfolio, projects, and skills.",
 
   keywords: [
     "Emon Hossain Hira",
@@ -21,17 +34,17 @@ export const metadata = {
   creator: "Emon Hossain Hira",
   publisher: "Emon Hossain Hira",
 
-  metadataBase: new URL("https://emon-portfolio-seven.vercel.app/"), // 👉 নিজের domain বসাও
+  metadataBase: new URL("https://emon-portfolio-seven.vercel.app"),
 
   openGraph: {
     title: "Emon Hossain Hira | Portfolio",
     description:
       "Explore the portfolio of Emon Hossain Hira, a Full Stack Developer building modern web applications.",
-    url: "https://emon-portfolio-seven.vercel.app/contact",
+    url: "https://emon-portfolio-seven.vercel.app",
     siteName: "Emon Portfolio",
     images: [
       {
-        url: "https://i.ibb.co.com/bjLbt66j/Emon-image.jpg", // 👉 public folder এ image রাখো
+        url: "https://i.ibb.co.com/bjLbt66j/Emon-image.jpg",
         width: 1200,
         height: 630,
         alt: "Emon Hossain Hira Portfolio",
@@ -68,12 +81,15 @@ export const metadata = {
   },
 };
 
-const Contactpage = () => {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <div>
-      <ContactPage />
-    </div>
+    <html lang="en" className={`${roboto.className} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <Header />
+        <ToastContainer position="top-right" autoClose={3000} theme="dark" />
+        {children}
+        <Footer />
+      </body>
+    </html>
   );
-};
-
-export default Contactpage;
+}

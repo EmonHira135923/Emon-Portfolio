@@ -85,7 +85,7 @@ const Hero = () => {
           {/* Name */}
           <div className="space-y-2">
             <p className="text-white/30 text-[10px] sm:text-xs md:text-sm font-semibold tracking-[0.25em] uppercase">
-              👋 Hello, I'm
+              👋 Hello, I&apos;m
             </p>
             <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[96px] font-black tracking-tighter leading-[0.92]">
               <span className="text-white">Emon Hossain</span>

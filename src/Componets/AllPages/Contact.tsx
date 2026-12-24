@@ -9,6 +9,7 @@ import {
   FiSend,
 } from "react-icons/fi";
 import { toast } from "react-toastify";
+import type { ChangeEvent, FormEvent } from "react";
 
 const ContactPage = () => {
   const [form, setForm] = useState({
@@ -20,10 +21,10 @@ const ContactPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) =>
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     // শুধু স্পেস দিয়ে সাবমিট করা আটকানোর জন্য ভ্যালিডেশন
@@ -95,14 +96,14 @@ const ContactPage = () => {
             Get In Touch
           </p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter text-white leading-[0.92]">
-            Let's{" "}
+            Let&apos;s{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
               Connect
             </span>
           </h1>
           <p className="text-white/35 text-sm md:text-base lg:text-lg leading-relaxed max-w-md">
             Have a project in mind or want to work together? Drop a message and
-            I'll get back to you.
+            I&apos;ll get back to you.
           </p>
         </div>
 
@@ -121,7 +122,7 @@ const ContactPage = () => {
                 Message Sent!
               </h3>
               <p className="text-white/40 text-sm md:text-base max-w-xs leading-relaxed">
-                Thanks for reaching out. I'll get back to you as soon as
+                Thanks for reaching out. I&apos;ll get back to you as soon as
                 possible.
               </p>
               <button

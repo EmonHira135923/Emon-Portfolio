@@ -11,9 +11,10 @@ import Link from "next/link";
 import { FiArrowRight, FiGrid } from "react-icons/fi";
 import { PROJECT_CATEGORIES } from "./Projectsdata";
 import Projectcard from "./Projectcard";
+import type { ReactNode } from "react";
 
 // ── Reuse the same SectionLabel style as the rest of the site ───────────────
-const SectionLabel = ({ icon, text }) => (
+const SectionLabel = ({ icon, text }: { icon: ReactNode; text: string }) => (
   <div className="flex items-center gap-3 mb-10 md:mb-14">
     <span className="text-cyan-400 text-xl md:text-2xl">{icon}</span>
     <span className="text-xs md:text-sm font-bold tracking-[0.25em] uppercase text-white/30">

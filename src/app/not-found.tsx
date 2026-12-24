@@ -17,7 +17,7 @@ export default function NotFound() {
             Lost in the code?
           </h2>
           <p className="text-gray-400 leading-relaxed">
-            The page you're looking for has been moved, deleted, or never
+            The page you&apos;re looking for has been moved, deleted, or never
             existed in the first place.
           </p>
         </div>

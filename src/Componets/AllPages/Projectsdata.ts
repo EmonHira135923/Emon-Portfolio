@@ -1,4 +1,6 @@
-export const PROJECT_CATEGORIES = [
+import type { ProjectCategory } from "../../types/portfolio";
+
+export const PROJECT_CATEGORIES: ProjectCategory[] = [
   // Full stack project done
   {
     id: "fullstack",

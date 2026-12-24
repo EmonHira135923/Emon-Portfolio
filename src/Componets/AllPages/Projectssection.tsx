@@ -4,9 +4,11 @@ import { FiFolder, FiGrid } from "react-icons/fi";
 import { PROJECT_CATEGORIES } from "./Projectsdata";
 import ProjectCard from "./Projectcard";
 import CategoryFilter from "./Categoryfilter";
+import type { AccentColor } from "../../types/portfolio";
+import type { ReactNode } from "react";
 
 // ── Reuse the same SectionLabel style as the rest of the About page ────────
-const SectionLabel = ({ icon, text }) => (
+const SectionLabel = ({ icon, text }: { icon: ReactNode; text: string }) => (
   <div className="flex items-center gap-3 mb-10 md:mb-14">
     <span className="text-cyan-400 text-xl md:text-2xl">{icon}</span>
     <span className="text-xs md:text-sm font-bold tracking-[0.25em] uppercase text-white/30">
@@ -17,14 +19,19 @@ const SectionLabel = ({ icon, text }) => (
 );
 
 // ── Category header rendered above each group when showing "All" ──────────
-const CategoryHeader = ({ label, accentColor, count }) => {
-  const dot =
-    {
+const CategoryHeader = ({ label, accentColor, count }: {
+  label: string;
+  accentColor: AccentColor;
+  count: number;
+}) => {
+  const dot: string =
+    ({
       cyan: "bg-cyan-400",
       purple: "bg-purple-400",
       green: "bg-green-400",
       amber: "bg-amber-400",
-    }[accentColor] ?? "bg-cyan-400";
+      pink: "bg-pink-400",
+    } as Record<AccentColor, string>)[accentColor] ?? "bg-cyan-400";
 
   return (
     <div className="flex items-center gap-3 mb-6">
@@ -45,16 +52,9 @@ const CategoryHeader = ({ label, accentColor, count }) => {
 // ── Main section ─────────────────────────────────────────────────────────────
 const ProjectsSection = () => {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [projectsPerCategory, setProjectsPerCategory] = useState({});
-
-  // Initialize projects per category to 6
-  useMemo(() => {
-    const initial = {};
-    PROJECT_CATEGORIES.forEach((cat) => {
-      initial[cat.id] = 6;
-    });
-    setProjectsPerCategory(initial);
-  }, []);
+  const [projectsPerCategory, setProjectsPerCategory] = useState<Record<string, number>>(() =>
+    Object.fromEntries(PROJECT_CATEGORIES.map((category) => [category.id, 6])),
+  );
 
   // Derive which categories / projects to render
   const visibleCategories = useMemo(() => {
@@ -68,7 +68,7 @@ const ProjectsSection = () => {
   );
 
   // Load more projects for a specific category
-  const loadMoreProjects = (categoryId) => {
+  const loadMoreProjects = (categoryId: string) => {
     setProjectsPerCategory((prev) => ({
       ...prev,
       [categoryId]: prev[categoryId] + 6,

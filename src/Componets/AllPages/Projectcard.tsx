@@ -14,9 +14,15 @@ import {
   FiChevronDown,
   FiChevronUp,
 } from "react-icons/fi";
+import type { AccentColor, Project } from "../../types/portfolio";
 
 // ── accent config ─────────────────────────────────────────────────────────────
-const ACCENT = {
+const ACCENT: Record<AccentColor, {
+  tag: string;
+  glow: string;
+  btn: string;
+  dot: string;
+}> = {
   cyan: {
     tag: "bg-cyan-500/10 text-cyan-300 border-cyan-400/20",
     glow: "hover:border-cyan-400/30 hover:shadow-[0_0_32px_rgba(34,211,238,0.08)]",
@@ -41,10 +47,16 @@ const ACCENT = {
     btn: "text-amber-400 hover:text-amber-300 hover:bg-amber-500/10",
     dot: "bg-amber-400",
   },
+  pink: {
+    tag: "bg-pink-500/10 text-pink-300 border-pink-400/20",
+    glow: "hover:border-pink-400/30 hover:shadow-[0_0_32px_rgba(236,72,153,0.08)]",
+    btn: "text-pink-400 hover:text-pink-300 hover:bg-pink-500/10",
+    dot: "bg-pink-400",
+  },
 };
 
 // ── placeholder gradient shown when no real image is provided ─────────────────
-const ImagePlaceholder = ({ title, accent }) => (
+const ImagePlaceholder = ({ title }: { title: string; accent: AccentColor }) => (
   <div
     className="
       w-full h-full flex items-center justify-center
@@ -63,7 +75,12 @@ const ImagePlaceholder = ({ title, accent }) => (
 );
 
 // ── main card ─────────────────────────────────────────────────────────────────
-const ProjectCard = ({ project, accentColor }) => {
+interface ProjectCardProps {
+  project: Project;
+  accentColor: AccentColor;
+}
+
+const ProjectCard = ({ project, accentColor }: ProjectCardProps) => {
   const [expanded, setExpanded] = useState(false);
   const a = ACCENT[accentColor] ?? ACCENT.cyan;
 
