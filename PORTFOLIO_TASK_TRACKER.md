@@ -108,3 +108,29 @@ Validation:
 - `npm run build` passes.
 - `/`, `/about`, `/projects`, `/contact` and `/_not-found` build successfully.
 - No `.js` or `.jsx` source files remain.
+
+## Express API Migration
+
+Completed:
+
+- Added an Express and TypeScript server under `server/`.
+- Moved project, skill, experience and education data into server typed data files.
+- Added `GET /api/projects`.
+- Added `GET /api/projects/:id`.
+- Added `GET /api/skills`.
+- Added `GET /api/experience`.
+- Added `GET /api/education`.
+- Added CORS, JSON handling and API 404 responses.
+- Frontend projects, skills, experience and education now fetch from the API.
+- Added loading, error and empty/not-found UI states.
+- Added `.env` and `.env.example`.
+- Added `.env*` protection with `.env.example` explicitly allowed.
+- Removed the superseded frontend project and skill data files after API verification.
+- Frontend and server use separate `tsconfig` configurations.
+
+Validation:
+
+- `npm run lint` passes.
+- `npm run build` passes.
+- `npm run server:build` passes.
+- API project, skill and project-not-found endpoints were verified while running locally.

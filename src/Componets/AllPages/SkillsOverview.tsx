@@ -1,8 +1,10 @@
 // SkillsOverview.jsx
 "use client";
 import { FiGrid } from "react-icons/fi";
-import { SKILLS_OVERVIEW } from "./SkillsOverviewData";
-import type { Skill } from "../../types/portfolio";
+import type { ApiSkill } from "../../types/api";
+import { usePortfolioData } from "../../lib/usePortfolioData";
+import { getSkillIcon } from "../../lib/skillIcons";
+import DataStatus from "../Shared/DataStatus";
 
 const SectionLabel = ({ icon, text }: { icon: React.ReactNode; text: string }) => (
   <div className="flex items-center gap-3 mb-10 md:mb-14">
@@ -14,7 +16,7 @@ const SectionLabel = ({ icon, text }: { icon: React.ReactNode; text: string }) =
   </div>
 );
 
-const SkillOverviewCard = ({ icon, label, color, desc }: Skill) => (
+const SkillOverviewCard = ({ icon, label, color, desc }: ApiSkill) => (
   <div
     className="
       flex flex-col gap-3
@@ -30,7 +32,7 @@ const SkillOverviewCard = ({ icon, label, color, desc }: Skill) => (
       <span
         className={`text-3xl md:text-4xl ${color} group-hover:scale-110 transition-transform duration-200`}
       >
-        {icon}
+        {getSkillIcon(icon)}
       </span>
       <span className="text-white/85 text-base md:text-[17px] font-semibold tracking-wide">
         {label}
@@ -42,15 +44,27 @@ const SkillOverviewCard = ({ icon, label, color, desc }: Skill) => (
   </div>
 );
 
-const SkillsOverview = () => (
+const SkillsOverview = () => {
+  const { data, loading, error } = usePortfolioData<ApiSkill[]>("/skills");
+  const skills = data ?? [];
+  return (
   <div>
     <SectionLabel icon={<FiGrid />} text="Skills Overview" />
+    <DataStatus
+      loading={loading}
+      error={error}
+      empty={!loading && !error && skills.length === 0}
+      emptyMessage="No skills were found."
+    />
+    {!loading && !error && skills.length > 0 && (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-      {SKILLS_OVERVIEW.map((skill) => (
+      {skills.filter((skill) => skill.category !== "tools").map((skill) => (
         <SkillOverviewCard key={skill.label} {...skill} />
       ))}
     </div>
+    )}
   </div>
-);
+  );
+};
 
 export default SkillsOverview;

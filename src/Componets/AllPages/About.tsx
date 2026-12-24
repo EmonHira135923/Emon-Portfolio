@@ -1,3 +1,5 @@
+"use client";
+
 import {
   FiBookOpen,
   FiBriefcase,
@@ -9,6 +11,9 @@ import {
 import SkillsMarquee from "./SkillsMarquee";
 import SkillsOverview from "./SkillsOverview";
 import type { ReactNode } from "react";
+import type { ApiExperience, ApiEducation } from "../../types/api";
+import { usePortfolioData } from "../../lib/usePortfolioData";
+import DataStatus from "../Shared/DataStatus";
 
 /* ── Duration calculator ── */
 function calcDuration(start: Date, end: Date = new Date()) {
@@ -40,8 +45,8 @@ const SectionLabel = ({ icon, text }: { icon: ReactNode; text: string }) => (
 
 /* ── Timeline item ── */
 interface TimelineItemProps {
-  joinDate: Date;
-  endDate?: Date;
+  joinDate: string;
+  endDate?: string;
   role: string;
   org: string;
   desc: string;
@@ -49,8 +54,10 @@ interface TimelineItemProps {
 }
 
 const TimelineItem = ({ joinDate, endDate, role, org, desc, current }: TimelineItemProps) => {
-  const { months, days } = calcDuration(joinDate, endDate ?? new Date());
-  const period = `${formatDate(joinDate)} — ${current ? "Present" : formatDate(endDate as Date)}`;
+  const join = new Date(`${joinDate}T00:00:00`);
+  const end = endDate ? new Date(`${endDate}T00:00:00`) : new Date();
+  const { months, days } = calcDuration(join, end);
+  const period = `${formatDate(join)} — ${current ? "Present" : formatDate(end)}`;
   const label = `${months} month${months !== 1 ? "s" : ""} · ${days} days`;
 
   return (
@@ -150,6 +157,11 @@ const ToolChip = ({ label, sub }: { label: string; sub?: string }) => (
 
 /* ══════════════════════════════════ PAGE ══════════════════════════════════ */
 const AboutPage = () => {
+  const experienceData = usePortfolioData<ApiExperience[]>("/experience");
+  const educationData = usePortfolioData<ApiEducation[]>("/education");
+  const experiences = experienceData.data ?? [];
+  const education = educationData.data ?? [];
+
   return (
     <main className="relative min-h-screen bg-[#050508] overflow-hidden">
       {/* Ambient blobs */}
@@ -200,20 +212,24 @@ const AboutPage = () => {
         <div>
           <SectionLabel icon={<FiBriefcase />} text="Experience" />
           <div>
-            <TimelineItem
-              joinDate={new Date(2025, 11, 15)}
-              endDate={new Date(2026, 4, 31)}
-              role="Full Stack Developer"
-              org="Omni Katalyst"
-              desc="Working on real-world React and Node.js projects. Involved in product development, feature building, and gaining hands-on professional experience in a team environment."
+            <DataStatus
+              loading={experienceData.loading}
+              error={experienceData.error}
+              empty={!experienceData.loading && !experienceData.error && experiences.length === 0}
+              emptyMessage="No experience entries were found."
             />
-            <TimelineItem
-              joinDate={new Date(2025, 10, 8)}
-              endDate={new Date(2025, 11, 11)}
-              role="Frontend Intern"
-              org="Ragory"
-              desc="Completed a 1-month internship gaining real-world industry exposure — working on UI components, collaborative workflows, and professional development practices."
-            />
+            {!experienceData.loading && !experienceData.error &&
+              experiences.map((item) => (
+                <TimelineItem
+                  key={item.id}
+                  joinDate={item.joinDate}
+                  endDate={item.endDate}
+                  role={item.role}
+                  org={item.organization}
+                  desc={item.description}
+                  current={item.current}
+                />
+              ))}
           </div>
         </div>
 
@@ -231,32 +247,27 @@ const AboutPage = () => {
         {/* ── EDUCATION ── */}
         <div>
           <SectionLabel icon={<FiBookOpen />} text="Education" />
+          <DataStatus
+            loading={educationData.loading}
+            error={educationData.error}
+            empty={!educationData.loading && !educationData.error && education.length === 0}
+            emptyMessage="No education entries were found."
+          />
+          {!educationData.loading && !educationData.error && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-            <EduCard
-              level="SSC"
-              institution="Hazirhat Government Millat Academy"
-              board="Science — Cumilla Board"
-              year="Passed 2020"
-            />
-            <EduCard
-              level="HSC"
-              institution="Government Bangla College"
-              board="Science — Dhaka Board"
-              year="Passed 2023"
-            />
-            <EduCard
-              level="Diploma — CSE"
-              institution="Lakshmipur Polytechnic Institute"
-              board="Bangladesh Technical Education Board"
-              year="Passed 2026"
-            />
-            <EduCard
-              level="B.Sc. — CSE"
-              institution="Bangladesh University of Business and Technology (BUBT)"
-              board="University Grants Commission of Bangladesh"
-              year="2026-2030(Expected)"
-            />
+            {education.map((item) => (
+              <EduCard
+                key={item.id}
+                level={item.level}
+                institution={item.institution}
+                board={item.board}
+                year={item.year}
+                gpa={item.gpa}
+                status={item.status}
+              />
+            ))}
           </div>
+          )}
         </div>
 
         {/* ── TOOLS ── */}

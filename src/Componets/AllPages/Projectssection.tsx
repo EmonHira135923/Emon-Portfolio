@@ -1,11 +1,13 @@
 "use client";
 import { useState, useMemo } from "react";
 import { FiFolder, FiGrid } from "react-icons/fi";
-import { PROJECT_CATEGORIES } from "./Projectsdata";
 import ProjectCard from "./Projectcard";
 import CategoryFilter from "./Categoryfilter";
 import type { AccentColor } from "../../types/portfolio";
+import type { ApiProjectCategory } from "../../types/api";
 import type { ReactNode } from "react";
+import { usePortfolioData } from "../../lib/usePortfolioData";
+import DataStatus from "../Shared/DataStatus";
 
 // ── Reuse the same SectionLabel style as the rest of the About page ────────
 const SectionLabel = ({ icon, text }: { icon: ReactNode; text: string }) => (
@@ -52,17 +54,17 @@ const CategoryHeader = ({ label, accentColor, count }: {
 // ── Main section ─────────────────────────────────────────────────────────────
 const ProjectsSection = () => {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [projectsPerCategory, setProjectsPerCategory] = useState<Record<string, number>>(() =>
-    Object.fromEntries(PROJECT_CATEGORIES.map((category) => [category.id, 6])),
-  );
+  const [projectsPerCategory, setProjectsPerCategory] = useState<Record<string, number>>({});
+  const { data, loading, error } = usePortfolioData<ApiProjectCategory[]>("/projects");
+  const projectCategories = useMemo<ApiProjectCategory[]>(() => data ?? [], [data]);
 
   // Derive which categories / projects to render
   const visibleCategories = useMemo(() => {
-    if (activeCategory === "all") return PROJECT_CATEGORIES;
-    return PROJECT_CATEGORIES.filter((c) => c.id === activeCategory);
-  }, [activeCategory]);
+    if (activeCategory === "all") return projectCategories;
+    return projectCategories.filter((category) => category.id === activeCategory);
+  }, [activeCategory, projectCategories]);
 
-  const totalProjects = PROJECT_CATEGORIES.reduce(
+  const totalProjects = projectCategories.reduce(
     (acc, cat) => acc + cat.projects.length,
     0,
   );
@@ -77,18 +79,26 @@ const ProjectsSection = () => {
 
   return (
     <section aria-labelledby="projects-heading">
+      <DataStatus
+        loading={loading}
+        error={error}
+        empty={!loading && !error && projectCategories.length === 0}
+        emptyMessage="No projects were found."
+      />
+      {!loading && !error && projectCategories.length > 0 && (
+      <>
       {/* Section header */}
       <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-0 sm:justify-between mb-10 md:mb-14">
         <SectionLabel icon={<FiFolder />} text="Projects" />
         <span className="text-white/20 text-xs font-mono tracking-widest self-end mb-[3.5rem] md:mb-[3.75rem]">
-          {totalProjects} projects · {PROJECT_CATEGORIES.length} categories
+          {totalProjects} projects · {projectCategories.length} categories
         </span>
       </div>
 
       {/* Category filter tabs */}
       <div className="mb-10">
         <CategoryFilter
-          categories={PROJECT_CATEGORIES}
+          categories={projectCategories}
           active={activeCategory}
           onChange={setActiveCategory}
         />
@@ -141,6 +151,8 @@ const ProjectsSection = () => {
           );
         })}
       </div>
+      </>
+      )}
     </section>
   );
 };
