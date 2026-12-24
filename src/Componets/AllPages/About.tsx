@@ -1,5 +1,3 @@
-"use client";
-
 import {
   FiBookOpen,
   FiBriefcase,
@@ -11,9 +9,8 @@ import {
 import SkillsMarquee from "./SkillsMarquee";
 import SkillsOverview from "./SkillsOverview";
 import type { ReactNode } from "react";
-import type { ApiExperience, ApiEducation } from "../../types/api";
-import { usePortfolioData } from "../../lib/usePortfolioData";
-import DataStatus from "../Shared/DataStatus";
+import { EXPERIENCE } from "../../data/experience";
+import { EDUCATION } from "../../data/education";
 
 /* ── Duration calculator ── */
 function calcDuration(start: Date, end: Date = new Date()) {
@@ -157,10 +154,8 @@ const ToolChip = ({ label, sub }: { label: string; sub?: string }) => (
 
 /* ══════════════════════════════════ PAGE ══════════════════════════════════ */
 const AboutPage = () => {
-  const experienceData = usePortfolioData<ApiExperience[]>("/experience");
-  const educationData = usePortfolioData<ApiEducation[]>("/education");
-  const experiences = experienceData.data ?? [];
-  const education = educationData.data ?? [];
+  const experiences = EXPERIENCE;
+  const education = EDUCATION;
 
   return (
     <main className="relative min-h-screen bg-[#050508] overflow-hidden">
@@ -212,14 +207,7 @@ const AboutPage = () => {
         <div>
           <SectionLabel icon={<FiBriefcase />} text="Experience" />
           <div>
-            <DataStatus
-              loading={experienceData.loading}
-              error={experienceData.error}
-              empty={!experienceData.loading && !experienceData.error && experiences.length === 0}
-              emptyMessage="No experience entries were found."
-            />
-            {!experienceData.loading && !experienceData.error &&
-              experiences.map((item) => (
+            {experiences.map((item) => (
                 <TimelineItem
                   key={item.id}
                   joinDate={item.joinDate}
@@ -247,13 +235,6 @@ const AboutPage = () => {
         {/* ── EDUCATION ── */}
         <div>
           <SectionLabel icon={<FiBookOpen />} text="Education" />
-          <DataStatus
-            loading={educationData.loading}
-            error={educationData.error}
-            empty={!educationData.loading && !educationData.error && education.length === 0}
-            emptyMessage="No education entries were found."
-          />
-          {!educationData.loading && !educationData.error && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {education.map((item) => (
               <EduCard
@@ -267,7 +248,6 @@ const AboutPage = () => {
               />
             ))}
           </div>
-          )}
         </div>
 
         {/* ── TOOLS ── */}

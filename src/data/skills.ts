@@ -1,4 +1,4 @@
-import type { Skill } from "../types";
+import type { Skill } from "./types";
 
 export const SKILLS: Skill[] = [
   { id: "c", icon: "c", label: "C", color: "text-blue-400", category: "backend", desc: "Foundation of systems programming. Builds understanding of memory management, pointers, and low-level computer operation." },

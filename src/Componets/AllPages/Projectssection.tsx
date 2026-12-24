@@ -3,11 +3,8 @@ import { useState, useMemo } from "react";
 import { FiFolder, FiGrid } from "react-icons/fi";
 import ProjectCard from "./Projectcard";
 import CategoryFilter from "./Categoryfilter";
-import type { AccentColor } from "../../types/portfolio";
-import type { ApiProjectCategory } from "../../types/api";
+import type { AccentColor, ProjectCategory } from "../../types/portfolio";
 import type { ReactNode } from "react";
-import { usePortfolioData } from "../../lib/usePortfolioData";
-import DataStatus from "../Shared/DataStatus";
 
 // ── Reuse the same SectionLabel style as the rest of the About page ────────
 const SectionLabel = ({ icon, text }: { icon: ReactNode; text: string }) => (
@@ -52,11 +49,13 @@ const CategoryHeader = ({ label, accentColor, count }: {
 };
 
 // ── Main section ─────────────────────────────────────────────────────────────
-const ProjectsSection = () => {
+interface ProjectsSectionProps {
+  projectCategories: ProjectCategory[];
+}
+
+const ProjectsSection = ({ projectCategories }: ProjectsSectionProps) => {
   const [activeCategory, setActiveCategory] = useState("all");
   const [projectsPerCategory, setProjectsPerCategory] = useState<Record<string, number>>({});
-  const { data, loading, error } = usePortfolioData<ApiProjectCategory[]>("/projects");
-  const projectCategories = useMemo<ApiProjectCategory[]>(() => data ?? [], [data]);
 
   // Derive which categories / projects to render
   const visibleCategories = useMemo(() => {
@@ -79,14 +78,6 @@ const ProjectsSection = () => {
 
   return (
     <section aria-labelledby="projects-heading">
-      <DataStatus
-        loading={loading}
-        error={error}
-        empty={!loading && !error && projectCategories.length === 0}
-        emptyMessage="No projects were found."
-      />
-      {!loading && !error && projectCategories.length > 0 && (
-      <>
       {/* Section header */}
       <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-0 sm:justify-between mb-10 md:mb-14">
         <SectionLabel icon={<FiFolder />} text="Projects" />
@@ -151,8 +142,6 @@ const ProjectsSection = () => {
           );
         })}
       </div>
-      </>
-      )}
     </section>
   );
 };

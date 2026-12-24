@@ -1,19 +1,14 @@
-"use client";
-
 // LatestProjectsSection.jsx
 // ─────────────────────────────────────────────────────────────────────────────
 // Showcases the top 3 featured projects on the home page.
 // Reuses the same ProjectCard component and data structure.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useMemo } from "react";
 import Link from "next/link";
 import { FiArrowRight, FiGrid } from "react-icons/fi";
 import Projectcard from "./Projectcard";
 import type { ReactNode } from "react";
-import type { ApiProjectCategory } from "../../types/api";
-import { usePortfolioData } from "../../lib/usePortfolioData";
-import DataStatus from "../Shared/DataStatus";
+import { PROJECT_CATEGORIES } from "../../data/projects";
 
 // ── Reuse the same SectionLabel style as the rest of the site ───────────────
 const SectionLabel = ({ icon, text }: { icon: ReactNode; text: string }) => (
@@ -28,18 +23,15 @@ const SectionLabel = ({ icon, text }: { icon: ReactNode; text: string }) => (
 
 // ── Main section ─────────────────────────────────────────────────────────────
 const LatestProjectsSection = () => {
-  const { data, loading, error } = usePortfolioData<ApiProjectCategory[]>("/projects");
-  const projectCategories = useMemo<ApiProjectCategory[]>(() => data ?? [], [data]);
-  const featuredProjects = useMemo(() => {
-    const allProjects = projectCategories.flatMap((category) =>
-      category.projects.map((project) => ({
-        ...project,
-        accentColor: category.accentColor,
-      })),
-    );
-
-    return allProjects.filter((project) => project.featured).slice(0, 3);
-  }, [projectCategories]);
+  const allProjects = PROJECT_CATEGORIES.flatMap((category) =>
+    category.projects.map((project) => ({
+      ...project,
+      accentColor: category.accentColor,
+    })),
+  );
+  const featuredProjects = allProjects
+    .filter((project) => project.featured)
+    .slice(0, 3);
 
   return (
     <section className="relative py-20 md:py-32 bg-[#050508] overflow-hidden">
@@ -56,14 +48,6 @@ const LatestProjectsSection = () => {
       />
 
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-10 md:px-16 lg:px-24 xl:px-32">
-        <DataStatus
-          loading={loading}
-          error={error}
-          empty={!loading && !error && featuredProjects.length === 0}
-          emptyMessage="No featured projects were found."
-        />
-        {!loading && !error && featuredProjects.length > 0 && (
-        <>
         <div className="mb-16 md:mb-20 text-center">
           <SectionLabel icon={<FiGrid />} text="Latest Projects" />
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter text-white mb-5">
@@ -100,8 +84,6 @@ const LatestProjectsSection = () => {
             </Link>
           </div>
         </div>
-        </>
-        )}
       </div>
     </section>
   );

@@ -1,10 +1,8 @@
 // SkillsOverview.jsx
-"use client";
 import { FiGrid } from "react-icons/fi";
-import type { ApiSkill } from "../../types/api";
-import { usePortfolioData } from "../../lib/usePortfolioData";
+import type { Skill } from "../../data/types";
 import { getSkillIcon } from "../../lib/skillIcons";
-import DataStatus from "../Shared/DataStatus";
+import { SKILLS } from "../../data/skills";
 
 const SectionLabel = ({ icon, text }: { icon: React.ReactNode; text: string }) => (
   <div className="flex items-center gap-3 mb-10 md:mb-14">
@@ -16,7 +14,7 @@ const SectionLabel = ({ icon, text }: { icon: React.ReactNode; text: string }) =
   </div>
 );
 
-const SkillOverviewCard = ({ icon, label, color, desc }: ApiSkill) => (
+const SkillOverviewCard = ({ icon, label, color, desc }: Skill) => (
   <div
     className="
       flex flex-col gap-3
@@ -45,24 +43,15 @@ const SkillOverviewCard = ({ icon, label, color, desc }: ApiSkill) => (
 );
 
 const SkillsOverview = () => {
-  const { data, loading, error } = usePortfolioData<ApiSkill[]>("/skills");
-  const skills = data ?? [];
+  const skills = SKILLS;
   return (
   <div>
     <SectionLabel icon={<FiGrid />} text="Skills Overview" />
-    <DataStatus
-      loading={loading}
-      error={error}
-      empty={!loading && !error && skills.length === 0}
-      emptyMessage="No skills were found."
-    />
-    {!loading && !error && skills.length > 0 && (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
       {skills.filter((skill) => skill.category !== "tools").map((skill) => (
         <SkillOverviewCard key={skill.label} {...skill} />
       ))}
     </div>
-    )}
   </div>
   );
 };

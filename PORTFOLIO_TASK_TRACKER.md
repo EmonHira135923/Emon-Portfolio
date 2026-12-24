@@ -11,10 +11,10 @@ This file tracks the portfolio requirements comparison, implementation plan and 
 | 3 | Resume view/download button | **Partial** | `src/Componets/AllPages/Hero.tsx` |
 | 4 | GitHub, LinkedIn, Twitter and Facebook links | **Done** | `src/Componets/Shared/Footer.tsx`, `src/Componets/Shared/Navvar.tsx` |
 | 5 | Programming journey, preferred work, hobbies and personality | **Partial** | `src/Componets/AllPages/About.tsx` |
-| 6 | Graphical skills grouped into Frontend, Backend and Tools | **Partial** | `src/Componets/AllPages/SkillsOverview.tsx`, `src/Componets/AllPages/SkillsOverviewData.tsx` |
+| 6 | Graphical skills grouped into Frontend, Backend and Tools | **Partial** | `src/Componets/AllPages/SkillsOverview.tsx`, `src/data/skills.ts` |
 | 7 | Education above HSC | **Done** | `src/Componets/AllPages/About.tsx` |
 | 8 | Experience | **Done** | `src/Componets/AllPages/About.tsx` |
-| 9 | Project cards with details, repositories, live links and descriptions | **Partial** | `src/Componets/AllPages/Projectcard.tsx`, `src/Componets/AllPages/Projectsdata.ts`, `src/Componets/AllPages/Projectssection.tsx` |
+| 9 | Project cards with details, repositories, live links and descriptions | **Partial** | `src/Componets/AllPages/Projectcard.tsx`, `src/data/projects.ts`, `src/Componets/AllPages/Projectssection.tsx` |
 | 10 | Email, phone and WhatsApp contact options | **Partial** | `src/Componets/AllPages/Contact.tsx`, `src/Componets/Shared/Footer.tsx` |
 | 11 | Footer | **Done** | `src/Componets/Shared/Footer.tsx` |
 | 12 | Blog with at least two real-life stories | **Missing** | No blog implementation or route currently exists |
@@ -109,28 +109,28 @@ Validation:
 - `/`, `/about`, `/projects`, `/contact` and `/_not-found` build successfully.
 - No `.js` or `.jsx` source files remain.
 
-## Express API Migration
+## Next.js Route Handler Migration
 
 Completed:
 
-- Added an Express and TypeScript server under `server/`.
-- Moved project, skill, experience and education data into server typed data files.
+- Moved project, skill, experience and education data into `src/data/` typed files.
 - Added `GET /api/projects`.
 - Added `GET /api/projects/:id`.
 - Added `GET /api/skills`.
 - Added `GET /api/experience`.
 - Added `GET /api/education`.
-- Added CORS, JSON handling and API 404 responses.
-- Frontend projects, skills, experience and education now fetch from the API.
-- Added loading, error and empty/not-found UI states.
-- Added `.env` and `.env.example`.
+- Added JSON 404 responses for missing project IDs.
+- Server components import portfolio data directly from `src/data/`.
+- Client-only project filtering remains interactive.
+- Removed the Express API loading and error fetching states where server-direct data is used.
+- Removed the old external API URL from `.env` and `.env.example`.
 - Added `.env*` protection with `.env.example` explicitly allowed.
-- Removed the superseded frontend project and skill data files after API verification.
-- Frontend and server use separate `tsconfig` configurations.
+- Deleted the `/server` folder after Route Handler verification.
+- Deleted obsolete external-API helper components.
+- Uninstalled Express-only packages.
 
 Validation:
 
 - `npm run lint` passes.
 - `npm run build` passes.
-- `npm run server:build` passes.
-- API project, skill and project-not-found endpoints were verified while running locally.
+- All five Route Handler endpoints build successfully.

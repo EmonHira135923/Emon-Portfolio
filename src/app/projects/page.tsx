@@ -1,4 +1,5 @@
 import ProjectsSection from "../../Componets/AllPages/Projectssection";
+import { PROJECT_CATEGORIES } from "../../data/projects";
 export const metadata = {
   title: "Projects | Emon Hossain Hira Portfolio",
   description:
@@ -103,7 +104,7 @@ const ProjectsPage = () => {
           </p>
         </div>
         {/* Projects section */}
-        <ProjectsSection />
+        <ProjectsSection projectCategories={PROJECT_CATEGORIES} />
       </div>
     </main>
   );
