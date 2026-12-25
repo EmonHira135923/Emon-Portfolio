@@ -109,8 +109,8 @@ const Hero = () => {
             Diploma student in Computer Science & Technology with a strong
             foundation in C, C++, Python, basic Data Structures, PHP,
             JavaScript, HTML, CSS, Tailwind, and React. Currently advancing
-            full-stack skills in Node.js, MongoDB, Laravel, Firebase, and
-            Next.js. Prior experience in problem-solving on Codechef,
+            full-stack skills in TypeScript, Node.js, MongoDB, PostgreSQL,
+            Drizzle, Firebase, and Next.js. Prior experience in problem-solving on Codechef,
             Codeforces, and HackerRank. Working at Omni Katalyst with 5 months
             of professional experience. Highly motivated, committed to
             continuous learning, and passionate about building real-world
@@ -133,11 +133,11 @@ const Hero = () => {
               rel="noopener noreferrer"
               className="px-6 py-2.5 sm:px-7 sm:py-3 md:px-8 md:py-3.5 rounded-xl border border-white/10 bg-white/[0.03] text-white/60 text-sm sm:text-base md:text-[17px] font-bold hover:border-cyan-400/25 hover:text-white hover:bg-white/[0.06] transition-all duration-200"
             >
-              View Resume
+              Video Resume
             </Link>
 
             <Link
-              href="/resume.pdf"
+              href="/https://drive.google.com/file/d/1zRbi1kMt7dDfP_XoC5KGP2cJuPDNZyoG/view?usp=drive_link"
               download="Emon-Hossain-Hira-Resume.pdf"
               className="px-6 py-2.5 sm:px-7 sm:py-3 md:px-8 md:py-3.5 rounded-xl border border-white/10 bg-white/[0.03] text-white/60 text-sm sm:text-base md:text-[17px] font-bold hover:border-cyan-400/25 hover:text-white hover:bg-white/[0.06] transition-all duration-200"
             >

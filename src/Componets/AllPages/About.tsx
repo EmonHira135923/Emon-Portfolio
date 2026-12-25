@@ -194,8 +194,8 @@ const AboutPage = () => {
             I&apos;m currently a B.Sc student in Computer Science &amp; Technology with a
             strong foundation in C, C++, Python, and core Data Structures. I
             work with modern web technologies including JavaScript, React, and
-            Next.js, while actively advancing my full-stack skills in Node.js,
-            MongoDB, Laravel, and Firebase. I have real-world experience from
+            Next.js, while actively advancing my full-stack skills in TypeScript,
+            Node.js, MongoDB, PostgreSQL, Drizzle, and Firebase. I have real-world experience from
             internships and projects, and I&apos;m driven to build impactful
             solutions that solve real-world problems. with professional
             experience. Fast learner, problem solver, and driven to build

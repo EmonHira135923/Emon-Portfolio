@@ -1,5 +1,5 @@
 // SkillsOverview.jsx
-import { FiGrid } from "react-icons/fi";
+import { FiCode, FiGrid, FiServer, FiTool } from "react-icons/fi";
 import type { Skill } from "../../data/types";
 import { getSkillIcon } from "../../lib/skillIcons";
 import { SKILLS } from "../../data/skills";
@@ -42,17 +42,42 @@ const SkillOverviewCard = ({ icon, label, color, desc }: Skill) => (
   </div>
 );
 
+const SKILL_GROUPS = [
+  { category: "frontend", label: "Frontend", icon: <FiCode /> },
+  { category: "backend", label: "Backend", icon: <FiServer /> },
+  { category: "tools", label: "Tools", icon: <FiTool /> },
+] as const;
+
 const SkillsOverview = () => {
-  const skills = SKILLS;
   return (
-  <div>
-    <SectionLabel icon={<FiGrid />} text="Skills Overview" />
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-      {skills.filter((skill) => skill.category !== "tools").map((skill) => (
-        <SkillOverviewCard key={skill.label} {...skill} />
-      ))}
+    <div>
+      <SectionLabel icon={<FiGrid />} text="Skills Overview" />
+      <div className="space-y-10 md:space-y-14">
+        {SKILL_GROUPS.map(({ category, label, icon }) => {
+          const skills = SKILLS.filter((skill) => skill.category === category);
+
+          return (
+            <section key={category} aria-label={`${label} skills`}>
+              <div className="mb-4 flex items-center gap-3">
+                <span className="text-cyan-400 text-lg">{icon}</span>
+                <h3 className="text-white/75 text-sm md:text-base font-bold tracking-widest uppercase">
+                  {label}
+                </h3>
+                <span className="rounded-full border border-white/[0.08] px-2.5 py-0.5 text-xs text-white/35">
+                  {skills.length}
+                </span>
+                <span className="h-px flex-1 bg-white/[0.06]" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5">
+                {skills.map((skill) => (
+                  <SkillOverviewCard key={skill.id} {...skill} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
     </div>
-  </div>
   );
 };
 

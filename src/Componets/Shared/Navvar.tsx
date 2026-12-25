@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { href: "/about#experience", label: "Experience" },
   { href: "/blog", label: "Blog" },
   { href: "/#video-resume", label: "Video Resume" },
+  { href: "/#ask-portfolio", label: "Ask the Portfolio" },
   { href: "/contact", label: "Contact" },
 ];
 

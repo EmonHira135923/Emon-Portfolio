@@ -11,7 +11,7 @@ This file tracks the portfolio requirements comparison, implementation plan and 
 | 3 | Resume view/download button | **Partial** | `src/Componets/AllPages/Hero.tsx`, `public/resume.pdf` (asset still needed) |
 | 4 | GitHub, LinkedIn, Twitter and Facebook links | **Done** | `src/Componets/Shared/Footer.tsx`, `src/Componets/Shared/Navvar.tsx` |
 | 5 | Programming journey, preferred work, hobbies and personality | **Partial** | `src/Componets/AllPages/About.tsx` |
-| 6 | Graphical skills grouped into Frontend, Backend and Tools | **Partial** | `src/Componets/AllPages/SkillsOverview.tsx`, `src/data/skills.ts` |
+| 6 | Graphical skills grouped into Frontend, Backend and Tools | **Done** | `src/Componets/AllPages/SkillsOverview.tsx`, `src/data/skills.ts` |
 | 7 | Education above HSC | **Done** | `src/Componets/AllPages/About.tsx` |
 | 8 | Experience | **Done** | `src/Componets/AllPages/About.tsx` |
 | 9 | Project cards with details, repositories, live links and descriptions | **Partial** | `src/Componets/AllPages/Projectcard.tsx`, `src/data/projects.ts`, `src/Componets/AllPages/Projectssection.tsx` |
@@ -19,7 +19,7 @@ This file tracks the portfolio requirements comparison, implementation plan and 
 | 11 | Footer | **Done** | `src/Componets/Shared/Footer.tsx` |
 | 12 | Blog with at least two real-life stories | **Done** | `src/app/blog/page.tsx`, `src/app/blog/[id]/page.tsx`, `src/data/blog.ts` |
 | 13 | Responsive layouts and professional dark color scheme | **Done** | `src/app/globals.css`, all main components |
-| 14 | Unique standout section | **Missing** | No separate unique section currently exists |
+| 14 | Unique standout section | **Done** | `src/Componets/AllPages/AskPortfolioSection.tsx`, `src/Componets/AllPages/AskPortfolioTerminal.tsx` |
 | 15 | Video resume under two minutes | **Partial** | `src/Componets/AllPages/VideoResumeSection.tsx`, `src/data/video.ts` (waiting for video URL) |
 
 ## Detailed Findings
@@ -29,7 +29,7 @@ This file tracks the portfolio requirements comparison, implementation plan and 
 3. Hero now has **View Resume** and **Download Resume** actions targeting `/resume.pdf`. Add the actual PDF to `public/resume.pdf` for both links to work.
 4. GitHub, LinkedIn, Twitter and Facebook links are present.
 5. About Me contains the programming journey and career goals, but hobbies and personality need real content.
-6. Skills are graphical but are not grouped into explicit Frontend, Backend and Tools categories.
+6. Skills are displayed as graphical cards grouped into Frontend, Backend and Tools, using `src/data/skills.ts`.
 7. Education includes SSC, HSC, Diploma and B.Sc. details.
 8. Experience includes Omni Katalyst and Ragory.
 9. Projects have cards, images, descriptions, live links and repositories, but do not yet have dedicated detail pages containing challenges and future improvements.
@@ -37,16 +37,12 @@ This file tracks the portfolio requirements comparison, implementation plan and 
 11. The footer is complete.
 12. Blog index and individual story pages are implemented with two real stories supplied by the portfolio owner.
 13. Responsive Tailwind layouts and the dark professional theme are present.
-14. No unique standout section exists.
+14. The terminal-style Ask the Portfolio section answers clickable questions using the skills, project, education and blog data files.
 15. A Video Resume section is implemented with an empty-state placeholder and YouTube embed support; a video URL is still needed.
 
-## Proposed Unique Section
+## Selected Unique Section
 
-Choose one:
-
-1. **My Development Journey Timeline** - Education, competitive programming, professional work and future AI/ML goals.
-2. **Currently Building** - Current work, active learning goals and weekly progress.
-3. **Ask the Portfolio** - A terminal-style interactive section with predefined questions.
+**Ask the Portfolio** is implemented as a terminal-style section. Its clickable answers are composed from the portfolio's typed skills, projects, education and blog data.
 
 ## Implementation Plan
 
@@ -54,7 +50,7 @@ Choose one:
 2. Hero resume button
 3. Social links
 4. About Me personal information
-5. Skill grouping
+5. Skill grouping (Done)
 6. Education refinements
 7. Experience refinements
 8. Project detail pages
@@ -62,7 +58,7 @@ Choose one:
 10. Footer refinements
 11. Blog section
 12. Responsive verification
-13. Unique section
+13. Unique section (Done)
 14. Video resume
 15. Final link audit and deployment
 
@@ -72,7 +68,6 @@ Choose one:
 - Exact hobbies and personality description
 - Public email address
 - Public phone number, if desired
-- Preferred unique section
 - Video resume URL or video file
 - Challenges and future improvements for selected projects
 - Confirmed or corrected social links
@@ -153,3 +148,13 @@ Responsive and route checks:
 - `public/resume.pdf` is still absent. The View/Download Resume links remain pointed at `/resume.pdf`; the real file is needed before those actions can succeed.
 - `npm run build` is configured to use Webpack because the default Turbopack build failed resolving the existing Google-hosted Roboto font in this environment.
 - Final validation passed: `npm run lint` and `npm run build`.
+
+## Skills and Ask the Portfolio Update
+
+Completed:
+
+- Grouped every skill from `src/data/skills.ts` into graphical Frontend, Backend and Tools sections.
+- Added TypeScript, OOP, PostgreSQL and Drizzle; removed Laravel from the skills list and profile summaries.
+- Added the Ask the Portfolio terminal with clickable Skills, Projects, Education and Blog prompts. Answers are generated from the matching typed data files.
+- Added Ask the Portfolio to the shared navbar, linking to the homepage section from other routes.
+- `npm run lint` and `npm run build` both pass.

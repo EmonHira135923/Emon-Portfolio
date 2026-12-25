@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { FaCss3Alt } from "react-icons/fa";
+import { FiCode } from "react-icons/fi";
 import {
   PiMicrosoftExcelLogo,
   PiMicrosoftPowerpointLogo,
@@ -17,7 +18,9 @@ import {
   SiNextdotjs,
   SiNodedotjs,
   SiMongodb,
-  SiLaravel,
+  SiTypescript,
+  SiPostgresql,
+  SiDrizzle,
   SiFirebase,
   SiGit,
   SiGithub,
@@ -32,9 +35,11 @@ import {
 const ICONS: Record<string, ReactNode> = {
   c: <SiC />,
   cpp: <SiCplusplus />,
+  oop: <FiCode />,
   python: <SiPython />,
   php: <SiPhp />,
   javascript: <SiJavascript />,
+  typescript: <SiTypescript />,
   html: <SiHtml5 />,
   css: <FaCss3Alt />,
   tailwind: <SiTailwindcss />,
@@ -42,7 +47,8 @@ const ICONS: Record<string, ReactNode> = {
   nextjs: <SiNextdotjs />,
   node: <SiNodedotjs />,
   mongodb: <SiMongodb />,
-  laravel: <SiLaravel />,
+  postgresql: <SiPostgresql />,
+  drizzle: <SiDrizzle />,
   firebase: <SiFirebase />,
   git: <SiGit />,
   github: <SiGithub />,
