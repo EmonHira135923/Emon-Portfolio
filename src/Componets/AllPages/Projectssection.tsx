@@ -68,11 +68,17 @@ const ProjectsSection = ({ projectCategories }: ProjectsSectionProps) => {
     0,
   );
 
-  // Load more projects for a specific category
-  const loadMoreProjects = (categoryId: string) => {
+  const handleCategoryChange = (categoryId: string) => {
+    if (categoryId !== activeCategory) {
+      setProjectsPerCategory({});
+    }
+    setActiveCategory(categoryId);
+  };
+
+  const showRemainingProjects = (category: ProjectCategory) => {
     setProjectsPerCategory((prev) => ({
       ...prev,
-      [categoryId]: prev[categoryId] + 6,
+      [category.id]: category.projects.length,
     }));
   };
 
@@ -91,14 +97,14 @@ const ProjectsSection = ({ projectCategories }: ProjectsSectionProps) => {
         <CategoryFilter
           categories={projectCategories}
           active={activeCategory}
-          onChange={setActiveCategory}
+          onChange={handleCategoryChange}
         />
       </div>
 
       {/* Render each visible category group */}
       <div className="space-y-16 md:space-y-20">
         {visibleCategories.map((category) => {
-          const projectsToShow = projectsPerCategory[category.id] || 6;
+          const projectsToShow = projectsPerCategory[category.id] ?? 6;
           const currentProjects = category.projects.slice(0, projectsToShow);
           const hasMoreProjects = category.projects.length > projectsToShow;
 
@@ -128,7 +134,7 @@ const ProjectsSection = ({ projectCategories }: ProjectsSectionProps) => {
               {hasMoreProjects && (
                 <div className="text-center mt-8 md:mt-10">
                   <button
-                    onClick={() => loadMoreProjects(category.id)}
+                    onClick={() => showRemainingProjects(category)}
                     className="inline-flex items-center gap-3 px-6 py-3 rounded-xl border border-white/[0.08] bg-white/[0.03] text-white/70 hover:text-white hover:border-cyan-400/30 hover:bg-cyan-500/[0.08] transition-all duration-200 group"
                   >
                     <span className="text-sm md:text-base font-semibold tracking-wide">
