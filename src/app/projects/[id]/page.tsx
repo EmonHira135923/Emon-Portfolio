@@ -4,15 +4,10 @@ import { notFound } from "next/navigation";
 import { FiArrowLeft, FiExternalLink, FiGithub } from "react-icons/fi";
 import { PROJECT_CATEGORIES } from "../../../data/projects";
 
-const PROJECTS_WITH_DETAILS = PROJECT_CATEGORIES.flatMap(
-  (category) => category.projects,
-).filter(
-  (project) =>
-    project.challenges?.length && project.futureImprovements?.length,
-);
+const PROJECTS = PROJECT_CATEGORIES.flatMap((category) => category.projects);
 
 export function generateStaticParams() {
-  return PROJECTS_WITH_DETAILS.map(({ id }) => ({ id }));
+  return PROJECTS.map(({ id }) => ({ id }));
 }
 
 interface ProjectDetailPageProps {
@@ -23,11 +18,13 @@ export default async function ProjectDetailPage({
   params,
 }: ProjectDetailPageProps) {
   const { id } = await params;
-  const project = PROJECTS_WITH_DETAILS.find((item) => item.id === id);
+  const project = PROJECTS.find((item) => item.id === id);
 
-  if (!project?.challenges?.length || !project.futureImprovements?.length) {
+  if (!project) {
     notFound();
   }
+
+  const hasSuggestedNotes = project.detailNotesSource === "suggested";
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#050508]">
@@ -113,10 +110,18 @@ export default async function ProjectDetailPage({
                   id="challenges-heading"
                   className="mb-4 text-xl font-bold text-white"
                 >
-                  Challenges
+                  {hasSuggestedNotes
+                    ? "Potential Technical Challenges"
+                    : "Challenges"}
                 </h2>
+                {hasSuggestedNotes ? (
+                  <p className="mb-4 text-sm leading-relaxed text-white/40">
+                    These are suggestions based on the project scope, not
+                    owner-provided accounts of personal experience.
+                  </p>
+                ) : null}
                 <ul className="list-disc space-y-3 pl-5 text-sm leading-relaxed text-white/55 sm:text-base">
-                  {project.challenges.map((challenge) => (
+                  {project.challenges?.map((challenge) => (
                     <li key={challenge}>{challenge}</li>
                   ))}
                 </ul>
@@ -127,10 +132,12 @@ export default async function ProjectDetailPage({
                   id="improvements-heading"
                   className="mb-4 text-xl font-bold text-white"
                 >
-                  Future Improvements
+                  {hasSuggestedNotes
+                    ? "Suggested Future Improvements"
+                    : "Future Improvements"}
                 </h2>
                 <ul className="list-disc space-y-3 pl-5 text-sm leading-relaxed text-white/55 sm:text-base">
-                  {project.futureImprovements.map((improvement) => (
+                  {project.futureImprovements?.map((improvement) => (
                     <li key={improvement}>{improvement}</li>
                   ))}
                 </ul>

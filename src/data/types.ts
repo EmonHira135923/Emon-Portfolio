@@ -23,6 +23,7 @@ export interface Project {
   analytics?: string;
   challenges?: string[];
   futureImprovements?: string[];
+  detailNotesSource?: "owner" | "suggested";
 }
 
 export interface ProjectCategory {

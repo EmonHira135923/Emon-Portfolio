@@ -4,49 +4,20 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-const ROLES = [
-  "Full Stack Developer",
-  "React Developer",
-  "Next.js Engineer",
-  "Competitive Programmer",
-  "Diploma Engineer",
-];
+const DESIGNATION = "Full Stack Developer | Competitive Programmer";
 
 const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
   const [displayed, setDisplayed] = useState("");
-  const [typing, setTyping] = useState(true);
-  const [charIndex, setCharIndex] = useState(0);
 
   useEffect(() => {
-    const current = ROLES[roleIndex];
-    if (typing) {
-      if (charIndex < current.length) {
-        const t = setTimeout(() => {
-          setDisplayed((p) => p + current[charIndex]);
-          setCharIndex((c) => c + 1);
-        }, 60);
-        return () => clearTimeout(t);
-      } else {
-        const t = setTimeout(() => setTyping(false), 1800);
-        return () => clearTimeout(t);
-      }
-    } else {
-      if (charIndex > 0) {
-        const t = setTimeout(() => {
-          setDisplayed((p) => p.slice(0, -1));
-          setCharIndex((c) => c - 1);
-        }, 35);
-        return () => clearTimeout(t);
-      } else {
-        const t = setTimeout(() => {
-          setRoleIndex((i) => (i + 1) % ROLES.length);
-          setTyping(true);
-        }, 500);
-        return () => clearTimeout(t);
-      }
-    }
-  }, [charIndex, typing, roleIndex]);
+    if (displayed.length === DESIGNATION.length) return;
+
+    const timer = setTimeout(
+      () => setDisplayed(DESIGNATION.slice(0, displayed.length + 1)),
+      60,
+    );
+    return () => clearTimeout(timer);
+  }, [displayed]);
 
   return (
     <section className="relative min-h-screen flex items-center bg-[#050508] overflow-hidden">
@@ -106,9 +77,10 @@ const Hero = () => {
 
           {/* Description */}
           <p className="text-white/35 text-sm sm:text-[15px] md:text-base lg:text-lg leading-[1.85] max-w-[480px] lg:max-w-[560px]">
-            I am a B.Sc. in CSE student at BUBT with a completed Diploma in CSE.
-            I worked as a Full Stack Developer at Omni Katalyst (Dec 2025 - May
-            2026) and I build real-world projects.
+            I build web applications with TypeScript, Next.js and Node.js, and
+            sharpen my problem-solving through competitive programming in C++.
+            I&apos;m a CSE student at BUBT with a Diploma in CSE, and my next
+            goal is AI and machine learning.
           </p>
 
           {/* CTAs */}
