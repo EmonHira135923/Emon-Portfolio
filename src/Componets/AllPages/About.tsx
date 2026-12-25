@@ -201,6 +201,10 @@ const AboutPage = () => {
             experience. Fast learner, problem solver, and driven to build
             impactful real-world projects.
           </p>
+          <p className="max-w-3xl text-sm leading-relaxed text-white/35 md:text-base">
+            I enjoy coding and programming, exploring new technologies,
+            frameworks and languages, online gaming, and cricket.
+          </p>
         </div>
 
         {/* ── EXPERIENCE ── */}

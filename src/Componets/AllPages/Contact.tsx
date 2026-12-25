@@ -8,6 +8,7 @@ import {
   FiMessageSquare,
   FiSend,
 } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import { toast } from "react-toastify";
 import type { ChangeEvent, FormEvent } from "react";
 
@@ -105,6 +106,49 @@ const ContactPage = () => {
             Have a project in mind or want to work together? Drop a message and
             I&apos;ll get back to you.
           </p>
+        </div>
+
+        <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:mb-10 lg:grid-cols-3">
+          <a
+            href="mailto:emonhossainhira231@gmail.com"
+            className="group flex min-w-0 items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 transition-colors hover:border-cyan-400/25 hover:bg-cyan-500/[0.05]"
+          >
+            <FiMail className="shrink-0 text-cyan-400" />
+            <span className="min-w-0">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-white/35">
+                Email
+              </span>
+              <span className="block break-all text-xs text-white/70 sm:text-[11px] lg:text-xs">
+                emonhossainhira231@gmail.com
+              </span>
+            </span>
+          </a>
+          <a
+            href="tel:+8801817516654"
+            className="group flex min-w-0 items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 transition-colors hover:border-cyan-400/25 hover:bg-cyan-500/[0.05]"
+          >
+            <FiPhone className="shrink-0 text-cyan-400" />
+            <span>
+              <span className="block text-xs font-semibold uppercase tracking-wider text-white/35">
+                Phone
+              </span>
+              <span className="block text-sm text-white/70">01817516654</span>
+            </span>
+          </a>
+          <a
+            href="https://wa.me/8801817516654"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex min-w-0 items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 transition-colors hover:border-cyan-400/25 hover:bg-cyan-500/[0.05]"
+          >
+            <FaWhatsapp className="shrink-0 text-cyan-400" />
+            <span>
+              <span className="block text-xs font-semibold uppercase tracking-wider text-white/35">
+                WhatsApp
+              </span>
+              <span className="block text-sm text-white/70">+8801817516654</span>
+            </span>
+          </a>
         </div>
 
         {/* Glassmorphism Card */}
