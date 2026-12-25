@@ -128,17 +128,16 @@ const Hero = () => {
             </Link>
 
             <Link
-              href="/resume.pdf"
+              href="https://drive.google.com/file/d/1zRbi1kMt7dDfP_XoC5KGP2cJuPDNZyoG/view"
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-2.5 sm:px-7 sm:py-3 md:px-8 md:py-3.5 rounded-xl border border-white/10 bg-white/[0.03] text-white/60 text-sm sm:text-base md:text-[17px] font-bold hover:border-cyan-400/25 hover:text-white hover:bg-white/[0.06] transition-all duration-200"
             >
-              Video Resume
+              View Resume
             </Link>
 
             <Link
-              href="/https://drive.google.com/file/d/1zRbi1kMt7dDfP_XoC5KGP2cJuPDNZyoG/view?usp=drive_link"
-              download="Emon-Hossain-Hira-Resume.pdf"
+              href="https://drive.google.com/uc?export=download&id=1zRbi1kMt7dDfP_XoC5KGP2cJuPDNZyoG"
               className="px-6 py-2.5 sm:px-7 sm:py-3 md:px-8 md:py-3.5 rounded-xl border border-white/10 bg-white/[0.03] text-white/60 text-sm sm:text-base md:text-[17px] font-bold hover:border-cyan-400/25 hover:text-white hover:bg-white/[0.06] transition-all duration-200"
             >
               Download Resume

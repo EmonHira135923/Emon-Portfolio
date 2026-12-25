@@ -105,6 +105,8 @@ const Footer = () => {
     { href: "/", label: "Home" },
     { href: "/projects", label: "Projects" },
     { href: "/about", label: "About" },
+    { href: "/blog", label: "Blog" },
+    { href: "/#video-resume", label: "Video Resume" },
     { href: "/contact", label: "Contact" },
   ];
 
