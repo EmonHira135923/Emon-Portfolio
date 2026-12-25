@@ -106,15 +106,9 @@ const Hero = () => {
 
           {/* Description */}
           <p className="text-white/35 text-sm sm:text-[15px] md:text-base lg:text-lg leading-[1.85] max-w-[480px] lg:max-w-[560px]">
-            Diploma student in Computer Science & Technology with a strong
-            foundation in C, C++, Python, basic Data Structures, PHP,
-            JavaScript, HTML, CSS, Tailwind, and React. Currently advancing
-            full-stack skills in TypeScript, Node.js, MongoDB, PostgreSQL,
-            Drizzle, Firebase, and Next.js. Prior experience in problem-solving on Codechef,
-            Codeforces, and HackerRank. Working at Omni Katalyst with 5 months
-            of professional experience. Highly motivated, committed to
-            continuous learning, and passionate about building real-world
-            projects.
+            I am a B.Sc. in CSE student at BUBT with a completed Diploma in CSE.
+            I worked as a Full Stack Developer at Omni Katalyst (Dec 2025 - May
+            2026) and I build real-world projects.
           </p>
 
           {/* CTAs */}

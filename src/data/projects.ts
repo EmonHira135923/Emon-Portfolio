@@ -277,7 +277,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
           "JWT",
           "Cloudinary",
         ],
-        githubLink: "https://github.com/OmniKatyalist/Kaptain-Planet-Client",
+        githubLink: "https://github.com/EmonHira135923/Kaptain-Planet-Client",
         liveLink: "https://kaptain-planet-client.vercel.app",
       },
       {
@@ -352,19 +352,6 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
         techStack: ["HTML", "Tailwind CSS", "React Icons", "JavaScript"],
         githubLink: "https://github.com/EmonHira135923/Knowledge-Vault",
         liveLink: "https://emonhira135923.github.io/Knowledge-Vault/",
-      },
-      {
-        id: "fe-04",
-        title: "Worka",
-        shortDescription:
-          "A modern AI-powered business landing page with clean UI and smooth animations.",
-        fullDescription:
-          "Worka is a business-focused landing page designed to showcase productivity tools and AI-driven workflow solutions. It includes modern UI sections, feature highlights, and smooth animations for a professional look.",
-        image: "https://i.ibb.co.com/PvDM4KkJ/Final-Worka-Portfolio.png",
-        featured: false,
-        techStack: ["HTML", "Tailwind CSS", "React Icons", "JavaScript"],
-        githubLink: "https://github.com/EmonHira135923/Worka",
-        liveLink: "https://ragory-project-build.netlify.app/",
       },
       {
         id: "fe-05",
@@ -469,7 +456,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
           "JavaScript",
           "Font Awesome",
         ],
-        githubLink: "https://github.com/EmonHira135923",
+        githubLink: "https://github.com/EmonHira135923/Emergency-Service-Directory",
         liveLink:
           "https://emonhira135923.github.io/Emergency-Service-Directory/",
       },
@@ -491,7 +478,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
           "Font Awesome",
           "API Integration",
         ],
-        githubLink: "https://github.com/EmonHira135923",
+        githubLink: "https://github.com/EmonHira135923/Green-Earth-Website",
         liveLink: "https://green-earth-website-project.netlify.app/",
       },
       {
