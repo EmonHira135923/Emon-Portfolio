@@ -22,6 +22,11 @@ const ABOUT_LINKS = [
   { href: "/about#experience", label: "Experience" },
 ];
 
+const MOBILE_ROW =
+  "flex min-h-12 w-full items-center rounded-lg px-3 text-left text-base font-medium transition-colors";
+const MOBILE_ACTIVE = "bg-cyan-500/[0.08] text-white";
+const MOBILE_IDLE = "text-white/65 hover:bg-white/[0.04] hover:text-white";
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
@@ -54,6 +59,26 @@ const Navbar = () => {
     }
   };
 
+  const renderMobileLink = ({ href, label }: (typeof NAV_LINKS)[number]) => {
+    const isActive =
+      !href.includes("#") &&
+      (href === "/"
+        ? pathname === "/"
+        : pathname === href || pathname.startsWith(`${href}/`));
+
+    return (
+      <div key={href} className="border-b border-white/[0.06] py-1">
+        <Link
+          href={href}
+          onClick={close}
+          className={`${MOBILE_ROW} ${isActive ? MOBILE_ACTIVE : MOBILE_IDLE}`}
+        >
+          {label}
+        </Link>
+      </div>
+    );
+  };
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 w-full">
       {/* Top glow line */}
@@ -80,7 +105,7 @@ const Navbar = () => {
           </span>
         </Link>
 
-        {/* Full navigation on wide screens; compact menu on tablet and mobile */}
+        {/* Full navigation on wide screens */}
         <div className="hidden xl:flex flex-1 items-center justify-center gap-0">
           {NAV_LINKS.slice(0, 2).map(({ href, label }) => (
             <NavLink key={href} href={href} onClick={close}>
@@ -137,7 +162,6 @@ const Navbar = () => {
 
         {/* Right: GitHub + Hamburger */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* GitHub — hidden on xs, shown sm+ */}
           <Link
             href="https://github.com/EmonHira135923"
             target="_blank"
@@ -156,6 +180,7 @@ const Navbar = () => {
 
           {/* Hamburger — shown below xl */}
           <button
+            type="button"
             onClick={() => {
               setIsOpen((open) => !open);
               setIsAboutOpen(false);
@@ -178,114 +203,61 @@ const Navbar = () => {
           isOpen ? "block" : "hidden"
         }`}
       >
-        <div className="mx-auto flex max-w-[1400px] flex-col gap-1 px-4 py-4 sm:px-8">
-          {NAV_LINKS.slice(0, 2).map(({ href, label }) => {
-            const route = href.split("#")[0];
-            const isActive =
-              !href.includes("#") &&
-              (route === "/"
-                ? pathname === "/"
-                : pathname === route || pathname.startsWith(`${route}/`));
-            return (
-              <Link
-                key={href}
-                href={href}
-                onClick={close}
-                className={`flex min-h-11 items-center rounded-xl border px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
-                  isActive
-                    ? "border-cyan-400/20 bg-cyan-500/[0.08] text-white"
-                    : "border-transparent text-white/65 hover:bg-white/[0.04] hover:text-white"
-                }`}
-              >
-                {label}
-              </Link>
-            );
-          })}
-          <div onKeyDown={handleMobileAboutKeyDown}>
-            <div className="flex items-stretch gap-1.5">
-              <Link
-                href="/about"
-                onClick={close}
-                className={`flex min-h-11 flex-1 items-center rounded-xl border px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
-                  isAboutActive
-                    ? "border-cyan-400/20 bg-cyan-500/[0.08] text-white"
-                    : "border-transparent text-white/65 hover:bg-white/[0.04] hover:text-white"
-                }`}
-              >
-                About
-              </Link>
-              <button
-                ref={mobileAboutToggleRef}
-                type="button"
-                aria-label="Toggle About section links"
-                aria-expanded={isAboutOpen}
-                aria-controls="mobile-about-menu"
-                onClick={() => setIsAboutOpen((open) => !open)}
-                className="h-11 w-11 rounded-xl border border-white/10 bg-white/[0.03] p-0 text-white/65 transition-colors hover:border-cyan-400/30 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
-              >
-                <FiChevronDown
-                  aria-hidden="true"
-                  className={`transition-transform ${isAboutOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-            </div>
-            <div
-              id="mobile-about-menu"
-              role="group"
-              aria-label="About section links"
-              className={`ml-3 mt-2 space-y-1 border-l border-white/10 pl-3 ${
-                isAboutOpen ? "block" : "hidden"
+        <div className="mx-auto flex max-w-[1400px] flex-col px-4 py-3 sm:px-8">
+          {/* Home */}
+          {NAV_LINKS.slice(0, 1).map(renderMobileLink)}
+
+          {/* About row with dropdown */}
+          <div
+            className="border-b border-white/[0.06] py-1"
+            onKeyDown={handleMobileAboutKeyDown}
+          >
+            <button
+              ref={mobileAboutToggleRef}
+              type="button"
+              aria-expanded={isAboutOpen}
+              aria-controls="mobile-about-menu"
+              onClick={() => setIsAboutOpen((open) => !open)}
+              className={`${MOBILE_ROW} justify-between ${
+                isAboutActive ? MOBILE_ACTIVE : MOBILE_IDLE
               }`}
             >
-              {ABOUT_LINKS.map(({ href, label }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  onClick={close}
-                  className="flex min-h-10 items-center rounded-lg px-3 py-2 text-left text-sm font-semibold text-white/60 transition-colors duration-200 hover:bg-white/[0.04] hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
-                >
-                  {label}
-                </Link>
-              ))}
+              About
+              <FiChevronDown
+                aria-hidden="true"
+                className={`transition-transform ${isAboutOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+            <div
+              id="mobile-about-menu"
+              className={isAboutOpen ? "block pl-3" : "hidden"}
+            >
+              {[{ href: "/about", label: "About Me" }, ...ABOUT_LINKS].map(
+                ({ href, label }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    onClick={close}
+                    className="flex min-h-10 items-center rounded-lg px-3 text-sm text-white/60 transition-colors hover:bg-white/[0.04] hover:text-cyan-300"
+                  >
+                    {label}
+                  </Link>
+                ),
+              )}
             </div>
           </div>
-          {NAV_LINKS.slice(2).map(({ href, label }) => {
-            const route = href.split("#")[0];
-            const isActive =
-              !href.includes("#") &&
-              (route === "/"
-                ? pathname === "/"
-                : pathname === route || pathname.startsWith(`${route}/`));
-            return (
-              <Link
-                key={href}
-                href={href}
-                onClick={close}
-                className={`flex min-h-11 items-center rounded-xl border px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
-                  isActive
-                    ? "border-cyan-400/20 bg-cyan-500/[0.08] text-white"
-                    : "border-transparent text-white/65 hover:bg-white/[0.04] hover:text-white"
-                }`}
-              >
-                {label}
-              </Link>
-            );
-          })}
 
-          {/* GitHub inside mobile menu */}
+          {/* Projects, Blog, Video Resume, Coding Stats, Contact */}
+          {NAV_LINKS.slice(1).map(renderMobileLink)}
+
           <Link
             href="https://github.com/EmonHira135923"
             target="_blank"
             rel="noopener noreferrer"
             onClick={close}
-            className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-xl
-              px-4 py-2
-              border border-white/10 bg-white/[0.03]
-              text-white/70 text-sm font-semibold
-              hover:border-cyan-400/25 hover:text-white
-              transition-all duration-200"
+            className="mt-3 flex min-h-12 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-base font-medium text-white/70 transition-colors hover:border-cyan-400/25 hover:text-white"
           >
-            <FaGithub className="text-base sm:text-lg" />
+            <FaGithub />
             <span>GitHub</span>
           </Link>
         </div>
