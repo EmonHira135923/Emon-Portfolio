@@ -1,99 +1,98 @@
-# Emon Hossain Hira — Portfolio
-
-[Live portfolio](https://emon-portfolio-seven.vercel.app/) ·
-[Source code](https://github.com/EmonHira135923/Emon-Portfolio)
+# Emon Hossain Hira | Portfolio
 
 **Full Stack Developer | Competitive Programmer**
 
-I build web applications with TypeScript, Next.js and Node.js, and sharpen my
-problem-solving through competitive programming in C++. I am a CSE student at
-BUBT with a Diploma in CSE; my next goal is AI and machine learning.
+[Live Portfolio](https://emon-portfolio-seven.vercel.app/) · [Source Code](https://github.com/EmonHira135923/Emon-Portfolio)
 
-## Portfolio pages and sections
+I build web applications with TypeScript, Next.js and Node.js, and sharpen my problem-solving through competitive programming in C++. I am a CSE student at BUBT with a Diploma in CSE. My next goal is AI and machine learning.
 
-| Page or section | What it contains |
+## Features
+
+- Responsive dark interface with a navbar for every section
+- View and download resume
+- About, grouped skills, education and experience
+- Project cards with detail pages, including challenges and future improvements
+- Blog with two personal stories
+- **Coding Stats:** live Codeforces data and CodeChef highlights
+- Contact form, email, phone and WhatsApp
+- Video resume section (video coming soon)
+
+## Featured Projects
+
+| Project | About | Links |
+| --- | --- | --- |
+| The Daily Jhalokathi | Bengali news portal with an admin dashboard | [Live](https://the-daily-jhalokathi.vercel.app/) · [Code](https://github.com/EmonHira135923/The-Daily-Jhalokathi) |
+| Contest Hub Platform | Contest management with role-based dashboards | [Live](https://contest-hub-platform.vercel.app/) · [Code](https://github.com/EmonHira135923/Contest-Hub-Platform) |
+| ZapShift | Parcel booking, payment and tracking | [Live](https://zap-shift-project-sooty.vercel.app/) · [Code](https://github.com/EmonHira135923/Zap-Shift-Project) |
+
+## Pages and Sections
+
+| Route | Content |
 | --- | --- |
-| [Home](https://emon-portfolio-seven.vercel.app/) | Introduction, portrait, resume actions, social links and featured projects |
-| [About](https://emon-portfolio-seven.vercel.app/about) | Background, programming journey, hobbies, education and experience |
-| [Skills](https://emon-portfolio-seven.vercel.app/about#skills) | Skills grouped into Frontend, Backend and Tools |
-| [Education](https://emon-portfolio-seven.vercel.app/about#education) | Education history |
-| [Experience](https://emon-portfolio-seven.vercel.app/about#experience) | Work experience |
-| [Projects](https://emon-portfolio-seven.vercel.app/projects) | Project cards with links to live sites and source repositories |
-| `/projects/[id]` | Project image, description, tech stack, links, challenges and improvement notes |
-| [Blog](https://emon-portfolio-seven.vercel.app/blog) | Two personal learning and education stories: [learning journey](https://emon-portfolio-seven.vercel.app/blog/next-level-learning-journey) and [CSE at BUBT](https://emon-portfolio-seven.vercel.app/blog/diploma-to-bubt-cse) |
-| `/blog/[id]` | Individual blog story pages |
-| [Video Resume](https://emon-portfolio-seven.vercel.app/#video-resume) | Video resume section; a video URL has not been configured yet |
-| [Coding Stats](https://emon-portfolio-seven.vercel.app/#coding-stats) | Codeforces live stats and manually updated CodeChef stats |
-| [Contact](https://emon-portfolio-seven.vercel.app/contact) | Email, phone, WhatsApp and contact form |
+| `/` | Introduction, resume, featured projects, video resume and coding stats |
+| `/about` | Programming journey, hobbies, skills, education and experience |
+| `/projects` | All projects |
+| `/projects/[id]` | Project details |
+| `/blog` | Stories |
+| `/blog/[id]` | Single story |
+| `/contact` | Contact details and form |
 
-### Resume links
+## Tech Stack
 
-- [View resume](https://drive.google.com/file/d/1zRbi1kMt7dDfP_XoC5KGP2cJuPDNZyoG/view)
-- [Download resume](https://drive.google.com/uc?export=download&id=1zRbi1kMt7dDfP_XoC5KGP2cJuPDNZyoG)
-
-### Social and programming profiles
-
-- [GitHub](https://github.com/EmonHira135923)
-- [LinkedIn](https://www.linkedin.com/in/emonhossainhira/)
-- [Twitter / X](https://x.com/hira_bd)
-- [Facebook](https://www.facebook.com/Emon1359)
-- [Instagram](https://www.instagram.com/hawladar76/)
-- [WhatsApp](https://wa.me/8801817516654)
-- [Facebook Messenger](https://www.facebook.com/messages/t/1504054170712783)
-- [Codeforces](https://codeforces.com/profile/Emon_135923)
-- [CodeChef](https://www.codechef.com/users/emonhira135923)
-- [LeetCode](https://leetcode.com/u/EmonHira135923/)
-- [HackerRank](https://www.hackerrank.com/profile/emonhossainhira1)
-
-## Competitive programming stats
-
-The Codeforces section reads the public API on the server and shows current and
-maximum rating, uniquely solved problems, total submissions and up to five
-recent submissions. API responses are revalidated hourly; an unavailable state
-is shown if Codeforces cannot be reached.
-
-CodeChef statistics are manually maintained in `src/data/codechef.ts` and show
-rating, stars, contest count and solved problems, along with the last-updated
-date and a link to the profile.
-
-| CodeChef stat | Value |
-| --- | --- |
-| Rating | 1459 |
-| Stars | 2★ |
-| Contests | 15 |
-| Problems solved | 312 |
-| Last updated | 26 December 2026 |
-
-## API routes
-
-The Next.js Route Handlers expose the typed portfolio data:
-
-| Endpoint | Data |
-| --- | --- |
-| `GET /api/projects` | Project list |
-| `GET /api/projects/[id]` | A project by ID |
-| `GET /api/skills` | Skills |
-| `GET /api/experience` | Experience |
-| `GET /api/education` | Education |
-
-## Technology
-
-- Next.js 16 App Router and Route Handlers
+- Next.js 16 (App Router and Route Handlers)
 - React 19 and TypeScript
 - Tailwind CSS 4
 - React Icons
-- EmailJS for contact-form delivery
+- EmailJS for the contact form
 
-Portfolio content is maintained in typed files under `src/data/`. The project
-uses the same data for its pages and portfolio API routes; it has no separate
-backend server or database.
+## Getting Started
 
-## Project structure
+```bash
+git clone https://github.com/EmonHira135923/Emon-Portfolio.git
+cd Emon-Portfolio
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Check code quality |
+| `npm run build` | Create a production build |
+| `npm run start` | Run the production build |
+
+## Project Structure
 
 ```text
 src/
 ├── app/          # Pages, layouts and API Route Handlers
 ├── Componets/    # Page and shared UI components
-├── data/         # Typed portfolio content and video-resume configuration
+├── data/         # Typed portfolio content
 └── types/        # Shared TypeScript types
 ```
+
+## Updating Content
+
+Portfolio content lives in typed files under `src/data/`. No database or separate backend is needed.
+
+- **Video resume:** set the YouTube link in `src/data/video.ts`.
+- **CodeChef stats:** edit `src/data/codechef.ts` (last updated 26 December 2026).
+- **Codeforces stats:** fetched from the public API and revalidated hourly.
+
+## API Routes
+
+| Endpoint | Data |
+| --- | --- |
+| `GET /api/projects` | Project list |
+| `GET /api/projects/[id]` | One project |
+| `GET /api/skills` | Skills |
+| `GET /api/experience` | Experience |
+| `GET /api/education` | Education |
+
+## Connect
+
+[GitHub](https://github.com/EmonHira135923) · [LinkedIn](https://www.linkedin.com/in/emonhossainhira/) · [Twitter/X](https://x.com/hira_bd) · [Facebook](https://www.facebook.com/Emon1359) · [Instagram](https://www.instagram.com/hawladar76/)
+
+**Coding profiles:** [Codeforces](https://codeforces.com/profile/Emon_135923) · [CodeChef](https://www.codechef.com/users/emonhira135923) · [LeetCode](https://leetcode.com/u/EmonHira135923/) · [HackerRank](https://www.hackerrank.com/profile/emonhossainhira1)

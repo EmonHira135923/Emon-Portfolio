@@ -173,14 +173,12 @@ const Navbar = () => {
       {/* ── Mobile dropdown menu ── */}
       <div
         id="mobile-navigation"
-        className={`xl:hidden absolute z-20 top-full left-0 w-full bg-[#050508] border-b border-white/[0.07]
-          transition-all duration-300 ease-in-out overflow-y-auto
-          ${isOpen ? "max-h-[85vh] opacity-100" : "max-h-0 opacity-0 pointer-events-none"}`}
+        aria-hidden={!isOpen}
+        className={`fixed inset-x-0 top-[52px] bottom-0 z-40 overflow-y-auto overscroll-contain border-t border-white/[0.08] bg-[#050508] sm:top-14 md:top-16 xl:hidden ${
+          isOpen ? "block" : "hidden"
+        }`}
       >
-        {/* Inner glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/3 h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent pointer-events-none" />
-
-        <div className="flex flex-col px-5 sm:px-8 py-5 gap-1.5">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-1 px-4 py-4 sm:px-8">
           {NAV_LINKS.slice(0, 2).map(({ href, label }) => {
             const route = href.split("#")[0];
             const isActive =
@@ -193,15 +191,11 @@ const Navbar = () => {
                 key={href}
                 href={href}
                 onClick={close}
-                className={`px-4 py-3.5 sm:py-4 rounded-xl
-                  text-sm sm:text-base
-                  font-semibold text-center tracking-wide
-                  transition-all duration-200
-                  ${
-                    isActive
-                      ? "text-white bg-gradient-to-r from-cyan-500/10 to-purple-500/5 border border-cyan-400/15"
-                      : "text-white/50 hover:text-white hover:bg-white/[0.04]"
-                  }`}
+                className={`flex min-h-11 items-center rounded-xl border px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
+                  isActive
+                    ? "border-cyan-400/20 bg-cyan-500/[0.08] text-white"
+                    : "border-transparent text-white/65 hover:bg-white/[0.04] hover:text-white"
+                }`}
               >
                 {label}
               </Link>
@@ -212,10 +206,10 @@ const Navbar = () => {
               <Link
                 href="/about"
                 onClick={close}
-                className={`flex flex-1 items-center justify-center rounded-xl px-4 py-3.5 text-sm font-semibold tracking-wide transition-all sm:py-4 sm:text-base ${
+                className={`flex min-h-11 flex-1 items-center rounded-xl border px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
                   isAboutActive
-                    ? "border border-cyan-400/15 bg-gradient-to-r from-cyan-500/10 to-purple-500/5 text-white"
-                    : "text-white/50 hover:bg-white/[0.04] hover:text-white"
+                    ? "border-cyan-400/20 bg-cyan-500/[0.08] text-white"
+                    : "border-transparent text-white/65 hover:bg-white/[0.04] hover:text-white"
                 }`}
               >
                 About
@@ -227,7 +221,7 @@ const Navbar = () => {
                 aria-expanded={isAboutOpen}
                 aria-controls="mobile-about-menu"
                 onClick={() => setIsAboutOpen((open) => !open)}
-                className="rounded-xl border border-white/10 px-4 text-white/60 transition-colors hover:text-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
+                className="h-11 w-11 rounded-xl border border-white/10 bg-white/[0.03] p-0 text-white/65 transition-colors hover:border-cyan-400/30 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
               >
                 <FiChevronDown
                   aria-hidden="true"
@@ -239,7 +233,7 @@ const Navbar = () => {
               id="mobile-about-menu"
               role="group"
               aria-label="About section links"
-              className={`ml-4 mt-1 space-y-1 border-l border-white/10 pl-3 ${
+              className={`ml-3 mt-2 space-y-1 border-l border-white/10 pl-3 ${
                 isAboutOpen ? "block" : "hidden"
               }`}
             >
@@ -248,7 +242,7 @@ const Navbar = () => {
                   key={href}
                   href={href}
                   onClick={close}
-                  className="block rounded-lg px-4 py-3 text-center text-sm font-semibold text-white/50 transition-colors hover:bg-white/[0.04] hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
+                  className="flex min-h-10 items-center rounded-lg px-3 py-2 text-left text-sm font-semibold text-white/60 transition-colors duration-200 hover:bg-white/[0.04] hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
                 >
                   {label}
                 </Link>
@@ -267,15 +261,11 @@ const Navbar = () => {
                 key={href}
                 href={href}
                 onClick={close}
-                className={`px-4 py-3.5 sm:py-4 rounded-xl
-                  text-sm sm:text-base
-                  font-semibold text-center tracking-wide
-                  transition-all duration-200
-                  ${
-                    isActive
-                      ? "text-white bg-gradient-to-r from-cyan-500/10 to-purple-500/5 border border-cyan-400/15"
-                      : "text-white/50 hover:text-white hover:bg-white/[0.04]"
-                  }`}
+                className={`flex min-h-11 items-center rounded-xl border px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
+                  isActive
+                    ? "border-cyan-400/20 bg-cyan-500/[0.08] text-white"
+                    : "border-transparent text-white/65 hover:bg-white/[0.04] hover:text-white"
+                }`}
               >
                 {label}
               </Link>
@@ -288,10 +278,10 @@ const Navbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={close}
-            className="mt-2 flex items-center justify-center gap-2
-              px-4 py-3 sm:py-3.5 rounded-xl
+            className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-xl
+              px-4 py-2
               border border-white/10 bg-white/[0.03]
-              text-white/60 text-sm sm:text-base font-semibold
+              text-white/70 text-sm font-semibold
               hover:border-cyan-400/25 hover:text-white
               transition-all duration-200"
           >

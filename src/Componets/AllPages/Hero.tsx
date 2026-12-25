@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { FiArrowRight, FiDownload, FiExternalLink } from "react-icons/fi";
 
 const DESIGNATION = "Full Stack Developer | Competitive Programmer";
 
@@ -84,12 +85,13 @@ const Hero = () => {
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+          <div className="grid w-full max-w-[560px] grid-cols-1 gap-3 pt-1 sm:grid-cols-2 md:flex md:max-w-none md:flex-wrap md:items-center md:justify-start">
             <Link
               href="/projects"
-              className="group relative px-6 py-2.5 sm:px-7 sm:py-3 md:px-8 md:py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-500 text-white text-sm sm:text-base md:text-[17px] font-bold overflow-hidden hover:shadow-[0_0_32px_rgba(0,200,255,0.3)] transition-all duration-300"
+              className="group relative inline-flex min-h-12 w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-cyan-500 to-purple-500 px-5 text-sm font-bold text-white transition-all duration-200 hover:shadow-[0_0_24px_rgba(0,200,255,0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:text-base md:w-auto"
             >
               <span className="relative z-10">View Projects</span>
+              <FiArrowRight className="relative z-10 transition-transform duration-200 group-hover:translate-x-1" />
               <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
             </Link>
 
@@ -97,16 +99,18 @@ const Hero = () => {
               href="https://drive.google.com/file/d/1zRbi1kMt7dDfP_XoC5KGP2cJuPDNZyoG/view"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-2.5 sm:px-7 sm:py-3 md:px-8 md:py-3.5 rounded-xl border border-white/10 bg-white/[0.03] text-white/60 text-sm sm:text-base md:text-[17px] font-bold hover:border-cyan-400/25 hover:text-white hover:bg-white/[0.06] transition-all duration-200"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-5 text-sm font-bold text-white/75 transition-colors duration-200 hover:border-cyan-400/30 hover:bg-cyan-500/[0.08] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:text-base md:w-auto"
             >
               View Resume
+              <FiExternalLink aria-hidden="true" />
             </Link>
 
             <Link
               href="https://drive.google.com/uc?export=download&id=1zRbi1kMt7dDfP_XoC5KGP2cJuPDNZyoG"
-              className="px-6 py-2.5 sm:px-7 sm:py-3 md:px-8 md:py-3.5 rounded-xl border border-white/10 bg-white/[0.03] text-white/60 text-sm sm:text-base md:text-[17px] font-bold hover:border-cyan-400/25 hover:text-white hover:bg-white/[0.06] transition-all duration-200"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-5 text-sm font-bold text-white/75 transition-colors duration-200 hover:border-cyan-400/30 hover:bg-cyan-500/[0.08] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:col-span-2 sm:text-base md:col-span-1 md:w-auto"
             >
               Download Resume
+              <FiDownload aria-hidden="true" />
             </Link>
           </div>
         </div>

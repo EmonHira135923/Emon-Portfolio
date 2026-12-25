@@ -1,4 +1,5 @@
 import { CODECHEF } from "../../data/codechef";
+import { FiActivity, FiExternalLink } from "react-icons/fi";
 
 const HANDLE = "Emon_135923";
 const PROFILE = `https://codeforces.com/profile/${HANDLE}`;
@@ -154,52 +155,70 @@ const CodingStatsSection = async () => {
   return (
     <section
       id="coding-stats"
-      className="scroll-mt-24 bg-[#0B1120] px-6 py-20 sm:px-10 lg:px-24"
+      className="relative scroll-mt-24 overflow-hidden bg-[#050508] px-6 py-20 sm:px-10 md:py-28 lg:px-24"
     >
-      <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-sm font-semibold text-[#60A5FA]">
-          Competitive Programming
-        </p>
-        <h2 className="text-3xl font-bold text-[#F1F5F9] sm:text-4xl">
-          My online judge journey
-        </h2>
-        <p className="mt-4 text-[#94A3B8]">
-          Codeforces data is live. CodeChef data is updated manually.
-        </p>
+      <div className="pointer-events-none absolute -left-24 top-16 h-80 w-80 rounded-full bg-cyan-500/[0.07] blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-16 -right-20 h-80 w-80 rounded-full bg-purple-500/[0.07] blur-[120px]" />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
+        }}
+      />
 
-        <h3 className="mt-8 text-xl font-semibold text-[#F1F5F9]">
+      <div className="relative z-10 mx-auto w-full max-w-[1400px]">
+        <div className="mb-10 flex items-center gap-3 md:mb-14">
+          <FiActivity className="text-xl text-cyan-400 md:text-2xl" />
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-white/30 md:text-sm">
+            Competitive Programming
+          </span>
+          <span className="h-px flex-1 bg-white/[0.06]" />
+        </div>
+
+        <div className="mb-10 max-w-3xl md:mb-12">
+          <h2 className="text-4xl font-black tracking-tighter text-white sm:text-5xl md:text-6xl">
+            My online judge journey
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-white/40 sm:text-base">
+            Codeforces data is live. CodeChef data is updated manually.
+          </p>
+        </div>
+
+        <h3 className="flex items-center gap-2 text-lg font-bold text-white sm:text-xl">
           Codeforces
         </h3>
         {data ? (
           <>
-            <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {stats.map(({ label, value }) => (
                 <div
                   key={label}
-                  className="rounded-2xl border border-[#26324B] bg-[#131C31] p-5"
+                  className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-colors duration-200 hover:border-cyan-400/20 sm:p-5"
                 >
-                  <p className="text-sm text-[#94A3B8]">{label}</p>
-                  <p className="mt-2 text-3xl font-bold text-[#F1F5F9]">
+                  <p className="text-xs text-white/40 sm:text-sm">{label}</p>
+                  <p className="mt-2 break-words text-2xl font-bold text-white sm:text-3xl">
                     {value}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-5 rounded-2xl border border-[#26324B] bg-[#131C31] p-5">
-              <h3 className="font-semibold text-[#F1F5F9]">
+            <div className="mt-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 sm:mt-5 sm:p-5">
+              <h3 className="font-semibold text-white">
                 Recent submissions
               </h3>
-              <ul className="mt-3 divide-y divide-[#26324B]">
+              <ul className="mt-3 divide-y divide-white/[0.06]">
                 {data.submissions.slice(0, 5).map((submission) => (
                   <li
                     key={submission.id}
-                    className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
+                    className="grid gap-1 py-3 text-sm sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:gap-4"
                   >
-                    <span className="text-[#F1F5F9]">
+                    <span className="break-words text-white">
                       {submission.problem.name}
                     </span>
-                    <span className="text-[#94A3B8]">
+                    <span className="text-xs text-white/40 sm:text-sm">
                       {submission.programmingLanguage} ·{" "}
                       {new Date(
                         submission.creationTimeSeconds * 1000,
@@ -207,7 +226,7 @@ const CodingStatsSection = async () => {
                         timeZone: "Asia/Dhaka",
                       })}
                     </span>
-                    <span className="capitalize text-[#60A5FA]">
+                    <span className="capitalize text-cyan-300 sm:text-right">
                       {submission.verdict === "OK"
                         ? "Accepted"
                         : (submission.verdict ?? "testing")
@@ -220,7 +239,7 @@ const CodingStatsSection = async () => {
             </div>
           </>
         ) : (
-          <p className="mt-8 text-[#94A3B8]">
+          <p className="mt-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 text-sm text-white/45">
             Live stats are unavailable right now.
           </p>
         )}
@@ -229,36 +248,40 @@ const CodingStatsSection = async () => {
           href={PROFILE}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-block rounded-[10px] bg-[#2563EB] px-5 py-3 font-semibold text-white hover:bg-[#1D4ED8]"
+          className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-white/75 transition-colors duration-200 hover:border-cyan-400/30 hover:bg-cyan-500/[0.12] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
         >
           View Codeforces profile
+          <FiExternalLink aria-hidden="true" />
         </a>
 
-        <h3 className="mt-12 text-xl font-semibold text-[#F1F5F9]">
-          CodeChef
-        </h3>
-        <p className="mt-1 text-sm text-[#94A3B8]">
-          Last updated: {CODECHEF.updatedOn}
-        </p>
-        <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {CODECHEF.stats.map(({ label, value }) => (
-            <div
-              key={label}
-              className="rounded-2xl border border-[#26324B] bg-[#131C31] p-5"
-            >
-              <p className="text-sm text-[#94A3B8]">{label}</p>
-              <p className="mt-2 text-3xl font-bold text-[#F1F5F9]">{value}</p>
-            </div>
-          ))}
+        <div className="mt-12 border-t border-white/[0.06] pt-10">
+          <h3 className="text-lg font-bold text-white sm:text-xl">CodeChef</h3>
+          <p className="mt-1 text-sm text-white/40">
+            Last updated: {CODECHEF.updatedOn}
+          </p>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {CODECHEF.stats.map(({ label, value }) => (
+              <div
+                key={label}
+                className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-colors duration-200 hover:border-cyan-400/20 sm:p-5"
+              >
+                <p className="text-xs text-white/40 sm:text-sm">{label}</p>
+                <p className="mt-2 break-words text-2xl font-bold text-white sm:text-3xl">
+                  {value}
+                </p>
+              </div>
+            ))}
+          </div>
+          <a
+            href={CODECHEF.profile}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-white/75 transition-colors duration-200 hover:border-cyan-400/30 hover:bg-cyan-500/[0.12] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+          >
+            View CodeChef profile
+            <FiExternalLink aria-hidden="true" />
+          </a>
         </div>
-        <a
-          href={CODECHEF.profile}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-block rounded-[10px] bg-[#2563EB] px-5 py-3 font-semibold text-white hover:bg-[#1D4ED8]"
-        >
-          View CodeChef profile
-        </a>
       </div>
     </section>
   );
