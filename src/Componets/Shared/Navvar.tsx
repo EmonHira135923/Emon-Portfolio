@@ -10,6 +10,11 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
+  { href: "/about#skills", label: "Skills" },
+  { href: "/about#education", label: "Education" },
+  { href: "/about#experience", label: "Experience" },
+  { href: "/blog", label: "Blog" },
+  { href: "/#video-resume", label: "Video Resume" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -45,8 +50,8 @@ const Navbar = () => {
           </span>
         </Link>
 
-        {/* Desktop links — hidden below md */}
-        <div className="hidden md:flex items-center gap-0.5 lg:gap-1">
+        {/* Full navigation on wide screens; compact menu on tablet and mobile */}
+        <div className="hidden xl:flex flex-1 items-center justify-center gap-0">
           {NAV_LINKS.map(({ href, label }) => (
             <NavLink key={href} href={href}>
               {label}
@@ -73,11 +78,13 @@ const Navbar = () => {
             <span>GitHub</span>
           </Link>
 
-          {/* Hamburger — shown below md */}
+          {/* Hamburger — shown below xl */}
           <button
             onClick={() => setIsOpen((o) => !o)}
             aria-label="Toggle menu"
-            className="md:hidden flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-white/10 bg-white/[0.04] text-white/70 hover:text-cyan-400 hover:border-cyan-400/20 transition-all duration-200"
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            className="xl:hidden flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-white/10 bg-white/[0.04] text-white/70 hover:text-cyan-400 hover:border-cyan-400/20 transition-all duration-200"
           >
             {isOpen ? <FaTimes size={15} /> : <FaBars size={15} />}
           </button>
@@ -86,17 +93,22 @@ const Navbar = () => {
 
       {/* ── Mobile dropdown menu ── */}
       <div
-        className={`md:hidden absolute top-full left-0 w-full bg-[#050508] border-b border-white/[0.07]
-          transition-all duration-300 ease-in-out overflow-hidden
-          ${isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0 pointer-events-none"}`}
+        id="mobile-navigation"
+        className={`xl:hidden absolute z-20 top-full left-0 w-full bg-[#050508] border-b border-white/[0.07]
+          transition-all duration-300 ease-in-out overflow-y-auto
+          ${isOpen ? "max-h-[85vh] opacity-100" : "max-h-0 opacity-0 pointer-events-none"}`}
       >
         {/* Inner glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/3 h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent pointer-events-none" />
 
         <div className="flex flex-col px-5 sm:px-8 py-5 gap-1.5">
           {NAV_LINKS.map(({ href, label }) => {
+            const route = href.split("#")[0];
             const isActive =
-              href === "/" ? pathname === "/" : pathname.startsWith(href);
+              !href.includes("#") &&
+              (route === "/"
+                ? pathname === "/"
+                : pathname === route || pathname.startsWith(`${route}/`));
             return (
               <Link
                 key={href}

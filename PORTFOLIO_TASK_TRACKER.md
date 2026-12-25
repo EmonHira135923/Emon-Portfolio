@@ -6,9 +6,9 @@ This file tracks the portfolio requirements comparison, implementation plan and 
 
 | # | Requirement | Status | Related File |
 |---|---|---|---|
-| 1 | Fully responsive navbar with links to all sections | **Partial** | `src/Componets/Shared/Navvar.tsx` |
+| 1 | Fully responsive navbar with links to all sections | **Done** | `src/Componets/Shared/Navvar.tsx`, `src/Componets/Shared/NavLink.tsx` |
 | 2 | Name, designation, introduction and professional photo | **Done** | `src/Componets/AllPages/Hero.tsx` |
-| 3 | Resume view/download button | **Partial** | `src/Componets/AllPages/Hero.tsx` |
+| 3 | Resume view/download button | **Partial** | `src/Componets/AllPages/Hero.tsx`, `public/resume.pdf` (asset still needed) |
 | 4 | GitHub, LinkedIn, Twitter and Facebook links | **Done** | `src/Componets/Shared/Footer.tsx`, `src/Componets/Shared/Navvar.tsx` |
 | 5 | Programming journey, preferred work, hobbies and personality | **Partial** | `src/Componets/AllPages/About.tsx` |
 | 6 | Graphical skills grouped into Frontend, Backend and Tools | **Partial** | `src/Componets/AllPages/SkillsOverview.tsx`, `src/data/skills.ts` |
@@ -17,16 +17,16 @@ This file tracks the portfolio requirements comparison, implementation plan and 
 | 9 | Project cards with details, repositories, live links and descriptions | **Partial** | `src/Componets/AllPages/Projectcard.tsx`, `src/data/projects.ts`, `src/Componets/AllPages/Projectssection.tsx` |
 | 10 | Email, phone and WhatsApp contact options | **Partial** | `src/Componets/AllPages/Contact.tsx`, `src/Componets/Shared/Footer.tsx` |
 | 11 | Footer | **Done** | `src/Componets/Shared/Footer.tsx` |
-| 12 | Blog with at least two real-life stories | **Missing** | No blog implementation or route currently exists |
+| 12 | Blog with at least two real-life stories | **Done** | `src/app/blog/page.tsx`, `src/app/blog/[id]/page.tsx`, `src/data/blog.ts` |
 | 13 | Responsive layouts and professional dark color scheme | **Done** | `src/app/globals.css`, all main components |
 | 14 | Unique standout section | **Missing** | No separate unique section currently exists |
-| 15 | Video resume under two minutes | **Missing** | No video component or video asset exists |
+| 15 | Video resume under two minutes | **Partial** | `src/Componets/AllPages/VideoResumeSection.tsx`, `src/data/video.ts` (waiting for video URL) |
 
 ## Detailed Findings
 
-1. The navbar is responsive and contains Home, Projects, About and Contact. Direct links to future sections may still be needed.
+1. The responsive navbar links to Home, Projects, About, Skills, Education, Experience, Blog, Video Resume and Contact. Section links use absolute paths and work from nested pages.
 2. The hero contains the name, designation, introduction and professional photo.
-3. The external Google Drive **Download CV** action is present, but there is no local resume asset or separate view/download pair.
+3. Hero now has **View Resume** and **Download Resume** actions targeting `/resume.pdf`. Add the actual PDF to `public/resume.pdf` for both links to work.
 4. GitHub, LinkedIn, Twitter and Facebook links are present.
 5. About Me contains the programming journey and career goals, but hobbies and personality need real content.
 6. Skills are graphical but are not grouped into explicit Frontend, Backend and Tools categories.
@@ -35,10 +35,10 @@ This file tracks the portfolio requirements comparison, implementation plan and 
 9. Projects have cards, images, descriptions, live links and repositories, but do not yet have dedicated detail pages containing challenges and future improvements.
 10. Contact includes a form and WhatsApp, while direct public email and phone information need real values.
 11. The footer is complete.
-12. No blog section or blog route exists.
+12. Blog index and individual story pages are implemented with two real stories supplied by the portfolio owner.
 13. Responsive Tailwind layouts and the dark professional theme are present.
 14. No unique standout section exists.
-15. No video resume exists.
+15. A Video Resume section is implemented with an empty-state placeholder and YouTube embed support; a video URL is still needed.
 
 ## Proposed Unique Section
 
@@ -70,7 +70,6 @@ Choose one:
 
 - Resume file or confirmed public resume URL
 - Exact hobbies and personality description
-- Two or more real-life blog stories
 - Public email address
 - Public phone number, if desired
 - Preferred unique section
@@ -100,7 +99,7 @@ Installed:
 Package audit result:
 
 - No runtime or development packages were removed because all existing packages are used.
-- `dev`, `build`, `start` and `lint` scripts remain unchanged.
+- `dev`, `start` and `lint` scripts remain unchanged; the production build now explicitly uses Webpack.
 
 Validation:
 
@@ -134,3 +133,23 @@ Validation:
 - `npm run lint` passes.
 - `npm run build` passes.
 - All five Route Handler endpoints build successfully.
+
+## Blog, Video Resume and Navigation Update
+
+Completed:
+
+- Added two owner-provided real-life stories with individual `/blog/[id]` pages.
+- Added the Video Resume section with an empty-state message until a real YouTube URL is supplied.
+- Added all section links to the shared navbar, including links that navigate back to the homepage from other routes.
+- Raised the mobile dropdown above the navbar layer so menu links remain clickable.
+
+Responsive and route checks:
+
+- Mobile navigation checked at a 384px browser viewport; Skills and Video Resume links navigated from other routes.
+- Tablet layout checked at an 820px viewport in the earlier browser pass.
+- Desktop navigation checked at 1440px; full links are visible and the hamburger menu is hidden.
+- The mobile blog-story page had no horizontal overflow.
+- Both blog stories rendered; unknown story IDs use the not-found route.
+- `public/resume.pdf` is still absent. The View/Download Resume links remain pointed at `/resume.pdf`; the real file is needed before those actions can succeed.
+- `npm run build` is configured to use Webpack because the default Turbopack build failed resolving the existing Google-hosted Roboto font in this environment.
+- Final validation passed: `npm run lint` and `npm run build`.

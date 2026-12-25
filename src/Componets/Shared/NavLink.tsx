@@ -6,15 +6,19 @@ import type { NavLinkProps } from "../../types/portfolio";
 
 const NavLink = ({ href, children, onClick }: NavLinkProps) => {
   const pathname = usePathname();
-  const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = href.includes("#")
+    ? false
+    : href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <Link
       href={href}
       onClick={onClick}
-      className={`relative px-3.5 py-2 md:px-4 md:py-2.5 lg:px-5
-        text-[13px] md:text-sm lg:text-[15px]
-        font-semibold tracking-wide rounded-lg transition-all duration-200
+      className={`relative whitespace-nowrap px-1.5 py-2 2xl:px-2.5
+        text-[10px] 2xl:text-xs
+        font-semibold tracking-normal rounded-lg transition-all duration-200
         ${
           isActive
             ? "text-white bg-gradient-to-br from-cyan-500/10 to-purple-500/5 border border-cyan-400/20"

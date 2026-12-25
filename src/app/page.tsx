@@ -1,6 +1,7 @@
 import React from "react";
 import Hero from "../Componets/AllPages/Hero";
 import LatestProjectsSection from "../Componets/AllPages/LatestProjectsSection";
+import VideoResumeSection from "../Componets/AllPages/VideoResumeSection";
 
 export const metadata = {
   title: "Home | Emon Hossain Hira Portfolio",
@@ -74,6 +75,7 @@ const Home = () => {
     <div>
       <Hero />
       <LatestProjectsSection />
+      <VideoResumeSection />
     </div>
   );
 };

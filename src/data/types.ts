@@ -60,3 +60,11 @@ export interface Education {
   gpa?: string;
   status?: string;
 }
+
+export interface BlogStory {
+  id: string;
+  title: string;
+  excerpt: string;
+  paragraphs: string[];
+  tags: string[];
+}

@@ -204,7 +204,7 @@ const AboutPage = () => {
         </div>
 
         {/* ── EXPERIENCE ── */}
-        <div>
+        <div id="experience" className="scroll-mt-24">
           <SectionLabel icon={<FiBriefcase />} text="Experience" />
           <div>
             {experiences.map((item) => (
@@ -222,7 +222,7 @@ const AboutPage = () => {
         </div>
 
         {/* ── SKILLS OVERVIEW ── */}
-        <div>
+        <div id="skills" className="scroll-mt-24">
           <SkillsOverview />
         </div>
 
@@ -233,7 +233,7 @@ const AboutPage = () => {
         </div>
 
         {/* ── EDUCATION ── */}
-        <div>
+        <div id="education" className="scroll-mt-24">
           <SectionLabel icon={<FiBookOpen />} text="Education" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {education.map((item) => (
