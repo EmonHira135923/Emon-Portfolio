@@ -8,11 +8,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   FiGithub,
   FiExternalLink,
   FiChevronDown,
   FiChevronUp,
+  FiArrowUpRight,
 } from "react-icons/fi";
 import type { AccentColor, Project } from "../../types/portfolio";
 
@@ -161,6 +163,15 @@ const ProjectCard = ({ project, accentColor }: ProjectCardProps) => {
             </>
           )}
         </button>
+
+        {project.challenges?.length && project.futureImprovements?.length ? (
+          <Link
+            href={`/projects/${project.id}`}
+            className={`self-start inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] px-3 py-1.5 text-xs font-bold tracking-widest uppercase transition-all duration-200 ${a.btn}`}
+          >
+            View Details <FiArrowUpRight aria-hidden="true" />
+          </Link>
+        ) : null}
 
         {/* Tech stack tags */}
         <div className="flex flex-wrap gap-2 mt-auto pt-2">

@@ -1,164 +1,52 @@
-# Portfolio Task Tracker
+# Portfolio Requirements Audit
 
-This file tracks the portfolio requirements comparison, implementation plan and TypeScript migration.
+Audited against the current source and the running pages. Source code was not changed; this file is the only audit deliverable.
 
-## Requirements Comparison
+| # | Requirement | Status | Proof (file/page) | What remains |
+|---|---|---|---|---|
+| 1 | Responsive navbar with access to all sections | Done | `src/Componets/Shared/Navvar.tsx`; `/`, `/about`, `/projects`, `/blog`, `/contact` | No known gap. About remains a direct page link; Skills, Education and Experience are in its keyboard-operable dropdown. |
+| 2 | Designation, introduction and professional photo | Done | `src/Componets/AllPages/Hero.tsx`; live homepage | No known gap; the live portrait loaded during the page check. |
+| 3 | Resume view and download buttons | Partial | `src/Componets/AllPages/Hero.tsx`; live homepage | Both buttons target Google Drive and each endpoint returned HTTP 200 to a HEAD request. Confirm Drive access and test the actual new-tab view and one-click download. |
+| 4 | GitHub, LinkedIn, Twitter and Facebook links | Done | `src/Componets/Shared/Navvar.tsx`; `src/Componets/Shared/Footer.tsx` | All four links are present. Their external profile destinations were not individually opened. |
+| 5 | Programming journey, preferred work, hobbies and personality | Partial | `src/Componets/AllPages/About.tsx` | Journey, hobbies and personality traits are stated. The kind of work enjoyed is only implied; make it explicit using owner-provided wording. |
+| 6 | Graphical skills grouped into Frontend, Backend and Tools | Done | `src/Componets/AllPages/SkillsOverview.tsx`; `src/data/skills.ts` | No known gap. |
+| 7 | Education details above HSC, if applicable | Done | `src/Componets/AllPages/About.tsx`; `src/data/education.ts` | Diploma and B.Sc. details are displayed; B.Sc. is labeled expected. Personal dates and credentials were not independently verified. |
+| 8 | Experience, if applicable | Partial | `src/Componets/AllPages/About.tsx`; `src/data/experience.ts`; `src/Componets/AllPages/Hero.tsx` | Experience entries are displayed, but the Hero says the Omni Katalyst role is current while its data has `current: false` and an end date. Confirm the employment status and align the text. |
+| 9 | 2–3 project cards and detail pages with requested information | Done | `src/Componets/AllPages/Projectcard.tsx`; `src/app/projects/[id]/page.tsx`; `src/data/projects.ts`; `/projects/fs-01`, `/projects/fs-02`, `/projects/fs-03` | The three Recent Projects link to data-backed detail pages with the requested fields. |
+| 10 | Email, phone and WhatsApp | Done | `src/Componets/AllPages/Contact.tsx`; `/contact` | Correct mailto, tel and WhatsApp hrefs are present. The WhatsApp number matches `+8801817516654`. |
+| 11 | Footer | Done | `src/Componets/Shared/Footer.tsx` | Footer and quick links are present. |
+| 12 | Blog with at least two real-life stories | Done | `src/app/blog/page.tsx`; `src/app/blog/[id]/page.tsx`; `src/data/blog.ts`; `/blog` | Two stories and their detail routes render. Their real-world accuracy is based on the supplied portfolio content, not independently verified. |
+| 13 | Responsive, professional presentation across device sizes | Done | `src/app/globals.css`; page components; `/`, `/about`, `/projects`, `/contact`, `/blog` | Checked these routes at browser viewport widths 384, 656, 1024 and 1440 px; all returned 200 with no horizontal overflow. The dark visual style is present. |
+| 14 | A unique section that makes the portfolio stand out | Done | `src/Componets/AllPages/AskPortfolioSection.tsx`; `src/Componets/AllPages/AskPortfolioTerminal.tsx`; `src/data/` | Clickable terminal prompts are data-backed. Projects, Education and Blog answers were exercised. |
+| 15 | Video resume under two minutes with the requested content | Partial | `src/Componets/AllPages/VideoResumeSection.tsx`; `src/data/video.ts`; `/#video-resume` | The section currently shows “Video resume coming soon”; `videoUrl` is empty. Provide a real video under two minutes covering the required topics. |
 
-| # | Requirement | Status | Related File |
-|---|---|---|---|
-| 1 | Fully responsive navbar with links to all sections | **Done** | `src/Componets/Shared/Navvar.tsx`, `src/Componets/Shared/NavLink.tsx` |
-| 2 | Name, designation, introduction and professional photo | **Done** | `src/Componets/AllPages/Hero.tsx` |
-| 3 | Resume view/download button | **Partial** | `src/Componets/AllPages/Hero.tsx`, `public/resume.pdf` (asset still needed) |
-| 4 | GitHub, LinkedIn, Twitter and Facebook links | **Done** | `src/Componets/Shared/Footer.tsx`, `src/Componets/Shared/Navvar.tsx` |
-| 5 | Programming journey, preferred work, hobbies and personality | **Partial** | `src/Componets/AllPages/About.tsx` |
-| 6 | Graphical skills grouped into Frontend, Backend and Tools | **Done** | `src/Componets/AllPages/SkillsOverview.tsx`, `src/data/skills.ts` |
-| 7 | Education above HSC | **Done** | `src/Componets/AllPages/About.tsx` |
-| 8 | Experience | **Done** | `src/Componets/AllPages/About.tsx` |
-| 9 | Project cards with details, repositories, live links and descriptions | **Partial** | `src/Componets/AllPages/Projectcard.tsx`, `src/data/projects.ts`, `src/Componets/AllPages/Projectssection.tsx` |
-| 10 | Email, phone and WhatsApp contact options | **Done** | `src/Componets/AllPages/Contact.tsx`, `src/Componets/Shared/Footer.tsx` |
-| 11 | Footer | **Done** | `src/Componets/Shared/Footer.tsx` |
-| 12 | Blog with at least two real-life stories | **Done** | `src/app/blog/page.tsx`, `src/app/blog/[id]/page.tsx`, `src/data/blog.ts` |
-| 13 | Responsive layouts and professional dark color scheme | **Done** | `src/app/globals.css`, all main components |
-| 14 | Unique standout section | **Done** | `src/Componets/AllPages/AskPortfolioSection.tsx`, `src/Componets/AllPages/AskPortfolioTerminal.tsx` |
-| 15 | Video resume under two minutes | **Partial** | `src/Componets/AllPages/VideoResumeSection.tsx`, `src/data/video.ts` (waiting for video URL) |
+## Live deployment
 
-## Detailed Findings
+The deployed site responded at [https://emon-portfolio-seven.vercel.app/](https://emon-portfolio-seven.vercel.app/). No deployment change was needed for this audit.
 
-1. The responsive navbar links to Home, Projects, About, Skills, Education, Experience, Blog, Video Resume and Contact. Section links use absolute paths and work from nested pages.
-2. The hero contains the name, designation, introduction and professional photo.
-3. Hero now has **View Resume** and **Download Resume** actions targeting `/resume.pdf`. Add the actual PDF to `public/resume.pdf` for both links to work.
-4. GitHub, LinkedIn, Twitter and Facebook links are present.
-5. About Me includes the supplied hobbies; a personality description still needs real content.
-6. Skills are displayed as graphical cards grouped into Frontend, Backend and Tools, using `src/data/skills.ts`.
-7. Education includes SSC, HSC, Diploma and B.Sc. details.
-8. Experience includes Omni Katalyst and Ragory.
-9. Projects have cards, images, descriptions, live links and repositories, but do not yet have dedicated detail pages containing challenges and future improvements.
-10. Contact shows clickable email, phone and WhatsApp details alongside the message form.
-11. The footer is complete.
-12. Blog index and individual story pages are implemented with two real stories supplied by the portfolio owner.
-13. Responsive Tailwind layouts and the dark professional theme are present.
-14. The terminal-style Ask the Portfolio section answers clickable questions using the skills, project, education and blog data files.
-15. A Video Resume section is implemented with an empty-state placeholder and YouTube embed support; a video URL is still needed.
+## Broken links and missing routes
 
-## Selected Unique Section
+- No broken in-app navigation link was confirmed among the routes checked. `/`, `/about`, `/projects`, `/contact`, `/blog`, and both blog story routes returned HTTP 200. An unknown blog ID returns the expected 404.
+- The three Recent Projects have detail routes; an invalid project ID returns HTTP 404.
 
-**Ask the Portfolio** is implemented as a terminal-style section. Its clickable answers are composed from the portfolio's typed skills, projects, education and blog data.
+## Placeholders and content to confirm
 
-## Implementation Plan
+- Video Resume is a placeholder until a real video URL is supplied.
+- Resume buttons use Google Drive URLs rather than a local `public/resume.pdf`; verify that the file is accessible and the download behaves as intended.
+- About Me does not explicitly identify the kind of work enjoyed.
+- The current-role wording in the Hero conflicts with the Omni Katalyst experience record; confirm which status is accurate.
 
-1. Navbar and section navigation
-2. Hero resume button
-3. Social links
-4. About Me personal information
-5. Skill grouping (Done)
-6. Education refinements
-7. Experience refinements
-8. Project detail pages
-9. Contact details
-10. Footer refinements
-11. Blog section
-12. Responsive verification
-13. Unique section (Done)
-14. Video resume
-15. Final link audit and deployment
+## Not fully tested
 
-## Information Needed
+- Google Drive resume links were checked for HTTP 200 responses only; browser viewing and downloading were not exercised.
+- Social profile, project source/live-demo destinations and every project image were not individually opened. The three Recent Projects images loaded during the live homepage check.
+- During the local production-page checks, Next.js timed out fetching several remote `i.ibb.co.com` images. This may be environment/network-related; verify the remaining images from the deployed site.
+- The Contact form was not submitted; successful delivery depends on its external email service.
+- The video duration and required spoken content cannot be checked until a video is provided.
 
-- Resume file or confirmed public resume URL
-- Personality description
-- Video resume URL or video file
-- Challenges and future improvements for selected projects
-- Confirmed or corrected social links
+## Remaining work, in priority order
 
-## TypeScript Migration
-
-Completed:
-
-- All source `.jsx` files converted to `.tsx`.
-- All source `.js` files converted to `.ts`.
-- Strict mode enabled in `tsconfig.json`.
-- Component props, state, event handlers and project data typed.
-- No `any` usages or `as any` casts remain in `src`.
-- Project and skill data kept in separate typed files.
-- `jsconfig.json` replaced by `tsconfig.json`.
-
-Installed:
-
-- `typescript`
-- `@types/node`
-- `@types/react`
-- `@types/react-dom`
-
-Package audit result:
-
-- No runtime or development packages were removed because all existing packages are used.
-- `dev`, `start` and `lint` scripts remain unchanged; the production build now explicitly uses Webpack.
-
-Validation:
-
-- `npm run lint` passes.
-- `npm run build` passes.
-- `/`, `/about`, `/projects`, `/contact` and `/_not-found` build successfully.
-- No `.js` or `.jsx` source files remain.
-
-## Next.js Route Handler Migration
-
-Completed:
-
-- Moved project, skill, experience and education data into `src/data/` typed files.
-- Added `GET /api/projects`.
-- Added `GET /api/projects/:id`.
-- Added `GET /api/skills`.
-- Added `GET /api/experience`.
-- Added `GET /api/education`.
-- Added JSON 404 responses for missing project IDs.
-- Server components import portfolio data directly from `src/data/`.
-- Client-only project filtering remains interactive.
-- Removed the Express API loading and error fetching states where server-direct data is used.
-- Removed the old external API URL from `.env` and `.env.example`.
-- Added `.env*` protection with `.env.example` explicitly allowed.
-- Deleted the `/server` folder after Route Handler verification.
-- Deleted obsolete external-API helper components.
-- Uninstalled Express-only packages.
-
-Validation:
-
-- `npm run lint` passes.
-- `npm run build` passes.
-- All five Route Handler endpoints build successfully.
-
-## Blog, Video Resume and Navigation Update
-
-Completed:
-
-- Added two owner-provided real-life stories with individual `/blog/[id]` pages.
-- Added the Video Resume section with an empty-state message until a real YouTube URL is supplied.
-- Added all section links to the shared navbar, including links that navigate back to the homepage from other routes.
-- Raised the mobile dropdown above the navbar layer so menu links remain clickable.
-
-Responsive and route checks:
-
-- Mobile navigation checked at a 384px browser viewport; Skills and Video Resume links navigated from other routes.
-- Tablet layout checked at an 820px viewport in the earlier browser pass.
-- Desktop navigation checked at 1440px; full links are visible and the hamburger menu is hidden.
-- The mobile blog-story page had no horizontal overflow.
-- Both blog stories rendered; unknown story IDs use the not-found route.
-- `public/resume.pdf` is still absent. The View/Download Resume links remain pointed at `/resume.pdf`; the real file is needed before those actions can succeed.
-- `npm run build` is configured to use Webpack because the default Turbopack build failed resolving the existing Google-hosted Roboto font in this environment.
-- Final validation passed: `npm run lint` and `npm run build`.
-
-## About and Contact Update
-
-- Added only the supplied hobbies to About Me.
-- Added mailto, tel and WhatsApp contact links. The WhatsApp link uses `8801817516654`, matching the supplied phone number with the country code and without the leading plus required by wa.me.
-- `npm run lint` and `npm run build` both pass.
-
-## Skills and Ask the Portfolio Update
-
-Completed:
-
-- Grouped every skill from `src/data/skills.ts` into graphical Frontend, Backend and Tools sections.
-- Added TypeScript, OOP, PostgreSQL and Drizzle; removed Laravel from the skills list and profile summaries.
-- Added the Ask the Portfolio terminal with clickable Skills, Projects, Education and Blog prompts. Answers are generated from the matching typed data files.
-- Added Ask the Portfolio to the shared navbar, linking to the homepage section from other routes.
-- `npm run lint` and `npm run build` both pass.
+1. Provide and verify the actual video resume, keeping it under two minutes and covering the required topics.
+2. Confirm Google Drive permissions and test both resume actions end to end.
+3. Confirm the Omni Katalyst dates/status and state the preferred kind of work in About Me.
+4. Open and verify all external social/project destinations; submit a test Contact form if the email service is available.
