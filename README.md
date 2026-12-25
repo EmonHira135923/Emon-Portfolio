@@ -1,163 +1,99 @@
-<div align="center">
+# Emon Hossain Hira — Portfolio
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=Emon%20Hossain%20Hira&fontSize=52&fontColor=ffffff&fontAlignY=38&desc=Full%20Stack%20Developer%20%7C%20React%20%7C%20Next.js%20%7C%20Node.js&descAlignY=58&descSize=18&descColor=a78bfa" alt="header" />
+[Live portfolio](https://emon-portfolio-seven.vercel.app/) ·
+[Source code](https://github.com/EmonHira135923/Emon-Portfolio)
 
-<br/>
+**Full Stack Developer | Competitive Programmer**
 
-[![Live Demo](https://img.shields.io/badge/🌐%20Live%20Demo-Visit%20Portfolio-7c3aed?style=for-the-badge&logo=vercel&logoColor=white)](https://emon-portfolio-seven.vercel.app/)
-[![GitHub Repo](https://img.shields.io/badge/📁%20Source-GitHub-1f2328?style=for-the-badge&logo=github&logoColor=white)](https://github.com/EmonHira135923/Emon-Portfolio)
-[![Next.js](https://img.shields.io/badge/Next.js-16.2.3-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.0-06b6d4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+I build web applications with TypeScript, Next.js and Node.js, and sharpen my
+problem-solving through competitive programming in C++. I am a CSE student at
+BUBT with a Diploma in CSE; my next goal is AI and machine learning.
 
-<br/>
+## Portfolio pages and sections
 
-> _A sleek, dark-themed personal portfolio showcasing full-stack projects, technical skills, and creative engineering._
+| Page or section | What it contains |
+| --- | --- |
+| [Home](https://emon-portfolio-seven.vercel.app/) | Introduction, portrait, resume actions, social links and featured projects |
+| [About](https://emon-portfolio-seven.vercel.app/about) | Background, programming journey, hobbies, education and experience |
+| [Skills](https://emon-portfolio-seven.vercel.app/about#skills) | Skills grouped into Frontend, Backend and Tools |
+| [Education](https://emon-portfolio-seven.vercel.app/about#education) | Education history |
+| [Experience](https://emon-portfolio-seven.vercel.app/about#experience) | Work experience |
+| [Projects](https://emon-portfolio-seven.vercel.app/projects) | Project cards with links to live sites and source repositories |
+| `/projects/[id]` | Project image, description, tech stack, links, challenges and improvement notes |
+| [Blog](https://emon-portfolio-seven.vercel.app/blog) | Two personal learning and education stories: [learning journey](https://emon-portfolio-seven.vercel.app/blog/next-level-learning-journey) and [CSE at BUBT](https://emon-portfolio-seven.vercel.app/blog/diploma-to-bubt-cse) |
+| `/blog/[id]` | Individual blog story pages |
+| [Video Resume](https://emon-portfolio-seven.vercel.app/#video-resume) | Video resume section; a video URL has not been configured yet |
+| [Coding Stats](https://emon-portfolio-seven.vercel.app/#coding-stats) | Codeforces live stats and manually updated CodeChef stats |
+| [Contact](https://emon-portfolio-seven.vercel.app/contact) | Email, phone, WhatsApp and contact form |
 
-</div>
+### Resume links
 
----
+- [View resume](https://drive.google.com/file/d/1zRbi1kMt7dDfP_XoC5KGP2cJuPDNZyoG/view)
+- [Download resume](https://drive.google.com/uc?export=download&id=1zRbi1kMt7dDfP_XoC5KGP2cJuPDNZyoG)
 
-## 📖 Overview
+### Social and programming profiles
 
-A modern, responsive portfolio website built with **Next.js** and **Tailwind CSS**, featuring animated sections, ambient lighting effects, and a polished dark aesthetic. Designed to highlight expertise in full-stack development, competitive programming, and AI/ML.
+- [GitHub](https://github.com/EmonHira135923)
+- [LinkedIn](https://www.linkedin.com/in/emonhossainhira/)
+- [Twitter / X](https://x.com/hira_bd)
+- [Facebook](https://www.facebook.com/Emon1359)
+- [Instagram](https://www.instagram.com/hawladar76/)
+- [WhatsApp](https://wa.me/8801817516654)
+- [Facebook Messenger](https://www.facebook.com/messages/t/1504054170712783)
+- [Codeforces](https://codeforces.com/profile/Emon_135923)
+- [CodeChef](https://www.codechef.com/users/emonhira135923)
+- [LeetCode](https://leetcode.com/u/EmonHira135923/)
+- [HackerRank](https://www.hackerrank.com/profile/emonhossainhira1)
 
----
+## Competitive programming stats
 
-## ✨ Features
+The Codeforces section reads the public API on the server and shows current and
+maximum rating, uniquely solved problems, total submissions and up to five
+recent submissions. API responses are revalidated hourly; an unavailable state
+is shown if Codeforces cannot be reached.
 
-| Feature                  | Description                                                      |
-| ------------------------ | ---------------------------------------------------------------- |
-| 🎬 **Hero Section**      | Animated typing effect cycling through developer roles           |
-| 👤 **About Page**        | Background, education, and personal story                        |
-| 🗂️ **Projects Showcase** | Full-stack, frontend, backend & competitive programming projects |
-| 🛠️ **Skills Overview**   | Comprehensive tech stack with animated marquee display           |
-| 📬 **Contact Form**      | Direct contact for collaborations and opportunities              |
-| 📱 **Fully Responsive**  | Optimized layout across all device sizes                         |
-| 🌑 **Dark Theme**        | Modern dark UI with gradient accents and ambient glow effects    |
+CodeChef statistics are manually maintained in `src/data/codechef.ts` and show
+rating, stars, contest count and solved problems, along with the last-updated
+date and a link to the profile.
 
----
+| CodeChef stat | Value |
+| --- | --- |
+| Rating | 1459 |
+| Stars | 2★ |
+| Contests | 15 |
+| Problems solved | 312 |
+| Last updated | 26 December 2026 |
 
-## 🛠️ Tech Stack
+## API routes
 
-### Frontend
+The Next.js Route Handlers expose the typed portfolio data:
 
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+| Endpoint | Data |
+| --- | --- |
+| `GET /api/projects` | Project list |
+| `GET /api/projects/[id]` | A project by ID |
+| `GET /api/skills` | Skills |
+| `GET /api/experience` | Experience |
+| `GET /api/education` | Education |
 
-### Languages
+## Technology
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
+- Next.js 16 App Router and Route Handlers
+- React 19 and TypeScript
+- Tailwind CSS 4
+- React Icons
+- EmailJS for contact-form delivery
 
-### Backend & Database
+Portfolio content is maintained in typed files under `src/data/`. The project
+uses the same data for its pages and portfolio API routes; it has no separate
+backend server or database.
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+## Project structure
 
-### Deployment
-
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js `v18+`
-- npm or yarn
-
-### Installation
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/EmonHira135923/Emon-Portfolio.git
-
-# 2. Navigate to the project directory
-cd emon-portfolio
-
-# 3. Install dependencies
-npm install
-
-# 4. Start the development server
-npm run dev
+```text
+src/
+├── app/          # Pages, layouts and API Route Handlers
+├── Componets/    # Page and shared UI components
+├── data/         # Typed portfolio content and video-resume configuration
+└── types/        # Shared TypeScript types
 ```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser. 🎉
-
----
-
-## 📦 Build & Deployment
-
-```bash
-# Build for production
-npm run build
-
-# Start the production server
-npm start
-```
-
-Deploy instantly with [Vercel](https://vercel.com) — just connect your GitHub repo.
-
----
-
-## 📝 Available Scripts
-
-| Command         | Description                        |
-| --------------- | ---------------------------------- |
-| `npm run dev`   | Start local development server     |
-| `npm run build` | Build optimized production bundle  |
-| `npm run start` | Serve the production build         |
-| `npm run lint`  | Run ESLint for code quality checks |
-
----
-
-## 📁 Project Structure
-
-```
-emon-portfolio/
-├── app/                  # Next.js App Router pages
-│   ├── about/            # About page
-│   ├── projects/         # Projects showcase
-│   ├── skills/           # Skills section
-│   └── contact/          # Contact page
-├── components/           # Reusable UI components
-├── public/               # Static assets
-├── styles/               # Global styles
-└── README.md
-```
-
----
-
-## 👨‍💻 About the Author
-
-<div align="center">
-
-**Emon Hossain Hira**
-
-_Full Stack Developer · Competitive Programmer · AI/ML Enthusiast_
-
-Diploma in Computer Science student with a passion for building scalable web applications and solving algorithmic challenges. Specializing in the modern JavaScript ecosystem with a growing focus on AI/ML integration.
-
-[![GitHub](https://img.shields.io/badge/GitHub-EmonHira135923-1f2328?style=flat-square&logo=github)](https://github.com/EmonHira135923)
-
-</div>
-
----
-
-## 📄 License
-
-This project is **private and proprietary**. All rights reserved © Emon Hossain Hira.
-
----
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:24243e,50:302b63,100:0f0c29&height=100&section=footer" alt="footer"/>
-
-_Built with ❤️ using Next.js and Tailwind CSS_
-
-</div>

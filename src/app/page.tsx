@@ -2,7 +2,7 @@ import React from "react";
 import Hero from "../Componets/AllPages/Hero";
 import LatestProjectsSection from "../Componets/AllPages/LatestProjectsSection";
 import VideoResumeSection from "../Componets/AllPages/VideoResumeSection";
-import AskPortfolioSection from "../Componets/AllPages/AskPortfolioSection";
+import CodingStatsSection from "../Componets/AllPages/CodingStatsSection";
 
 export const metadata = {
   title: "Home | Emon Hossain Hira Portfolio",
@@ -77,7 +77,7 @@ const Home = () => {
       <Hero />
       <LatestProjectsSection />
       <VideoResumeSection />
-      <AskPortfolioSection />
+      <CodingStatsSection />
     </div>
   );
 };
