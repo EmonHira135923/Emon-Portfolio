@@ -1,87 +1,92 @@
 "use client";
 
 import { useState } from "react";
+import { FiBookOpen, FiCode, FiEdit3, FiFolder } from "react-icons/fi";
 
 export interface PortfolioQuestion {
-  id: string;
+  id: "skills" | "projects" | "education" | "blog";
   label: string;
-  command: string;
-  lines: string[];
+  question: string;
+  items: { title: string; text?: string; tags?: string[] }[];
 }
 
-interface AskPortfolioTerminalProps {
-  questions: PortfolioQuestion[];
-}
+const icons = {
+  skills: FiCode,
+  projects: FiFolder,
+  education: FiBookOpen,
+  blog: FiEdit3,
+};
 
 const AskPortfolioTerminal = ({
   questions,
-}: AskPortfolioTerminalProps) => {
-  const [selectedId, setSelectedId] = useState(questions[0]?.id ?? "");
-  const selectedQuestion = questions.find(
-    (question) => question.id === selectedId,
-  );
+}: {
+  questions: PortfolioQuestion[];
+}) => {
+  const [selectedId, setSelectedId] = useState(questions[0]?.id);
+  const selected = questions.find((q) => q.id === selectedId);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#080b10] shadow-[0_24px_80px_rgba(0,0,0,0.3)]">
-      <div className="flex items-center gap-2 border-b border-white/[0.07] px-4 py-3 sm:px-5">
-        <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-        <span className="ml-2 truncate font-mono text-xs text-white/35">
-          emon@portfolio: ~
-        </span>
-      </div>
+    <div>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {questions.map((q) => {
+          const Icon = icons[q.id];
+          const active = q.id === selectedId;
 
-      <div className="grid min-w-0 lg:grid-cols-[240px_minmax(0,1fr)]">
-        <div className="flex flex-col gap-2 border-b border-white/[0.07] p-4 sm:p-5 lg:border-b-0 lg:border-r">
-          <p className="mb-1 font-mono text-[11px] uppercase tracking-widest text-white/30">
-            Select a question
-          </p>
-          {questions.map((question) => (
+          return (
             <button
-              key={question.id}
+              key={q.id}
               type="button"
-              onClick={() => setSelectedId(question.id)}
-              aria-pressed={selectedId === question.id}
-              className={`w-full rounded-lg border px-3 py-2.5 text-left font-mono text-xs transition-colors sm:text-sm ${
-                selectedId === question.id
-                  ? "border-cyan-400/25 bg-cyan-400/[0.08] text-cyan-200"
-                  : "border-transparent text-white/50 hover:border-white/[0.08] hover:bg-white/[0.03] hover:text-white/80"
+              onClick={() => setSelectedId(q.id)}
+              aria-pressed={active}
+              className={`rounded-2xl border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#60A5FA] ${
+                active
+                  ? "border-[#2563EB] bg-[#2563EB] text-white"
+                  : "border-[#26324B] bg-[#131C31] text-[#F1F5F9] hover:border-[#2563EB]"
               }`}
             >
-              <span className="mr-2 text-cyan-400/70">&gt;</span>
-              {question.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="min-w-0 p-4 font-mono text-xs leading-relaxed sm:p-6 sm:text-sm">
-          {selectedQuestion ? (
-            <>
-              <p className="break-words text-emerald-300">
-                <span className="text-white/35">emon@portfolio:~$ </span>
-                {selectedQuestion.command}
-              </p>
-              <div
-                className="mt-4 max-h-72 space-y-3 overflow-y-auto pr-2 text-white/65"
-                aria-live="polite"
+              <Icon className="mb-3 text-xl" aria-hidden="true" />
+              <span className="block font-semibold">{q.label}</span>
+              <span
+                className={`mt-1 block text-sm ${
+                  active ? "text-white" : "text-[#94A3B8]"
+                }`}
               >
-                {selectedQuestion.lines.map((line) => (
-                  <p key={line} className="break-words">
-                    <span className="mr-2 text-cyan-400/70">›</span>
-                    {line}
-                  </p>
-                ))}
-              </div>
-              <p className="mt-5 text-emerald-400/60">
-                {selectedQuestion.lines.length} result
-                {selectedQuestion.lines.length === 1 ? "" : "s"}
+                {q.question}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        aria-live="polite"
+      >
+        {selected?.items.map((item) => (
+          <article
+            key={`${item.title}-${item.text ?? ""}`}
+            className="rounded-2xl border border-[#26324B] bg-[#131C31] p-5"
+          >
+            <h3 className="font-semibold text-[#F1F5F9]">{item.title}</h3>
+            {item.text && (
+              <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                {item.text}
               </p>
-            </>
-          ) : (
-            <p className="text-white/45">Select a question to view its answer.</p>
-          )}
-        </div>
+            )}
+            {item.tags && (
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {item.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-lg border border-[#26324B] px-2.5 py-1 text-xs text-[#94A3B8]"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
       </div>
     </div>
   );
