@@ -1,4 +1,5 @@
 import { CODECHEF } from "../../data/codechef";
+import { getCodechefStats } from "../../lib/codechef";
 import { FiActivity, FiExternalLink } from "react-icons/fi";
 
 const HANDLE = "Emon_135923";
@@ -141,7 +142,10 @@ async function getStats() {
 }
 
 const CodingStatsSection = async () => {
-  const data = await getStats();
+  const [data, codechef] = await Promise.all([
+    getStats(),
+    getCodechefStats(),
+  ]);
 
   const stats = data
     ? [
@@ -182,7 +186,7 @@ const CodingStatsSection = async () => {
             My online judge journey
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-white/40 sm:text-base">
-            Codeforces data is live. CodeChef data is updated manually.
+            Data from Codeforces and CodeChef.
           </p>
         </div>
 
@@ -257,10 +261,12 @@ const CodingStatsSection = async () => {
         <div className="mt-12 border-t border-white/[0.06] pt-10">
           <h3 className="text-lg font-bold text-white sm:text-xl">CodeChef</h3>
           <p className="mt-1 text-sm text-white/40">
-            Last updated: {CODECHEF.updatedOn}
+            {codechef.live
+              ? "Live data, refreshed hourly"
+              : `Last updated: ${CODECHEF.updatedOn}`}
           </p>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {CODECHEF.stats.map(({ label, value }) => (
+            {codechef.stats.map(({ label, value }) => (
               <div
                 key={label}
                 className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-colors duration-200 hover:border-cyan-400/20 sm:p-5"
