@@ -232,7 +232,7 @@ const Navbar = () => {
               id="mobile-about-menu"
               className={isAboutOpen ? "block pl-3" : "hidden"}
             >
-              {[{ href: "/about", label: "About Me" }, ...ABOUT_LINKS].map(
+              {ABOUT_LINKS.map(
                 ({ href, label }) => (
                   <Link
                     key={href}

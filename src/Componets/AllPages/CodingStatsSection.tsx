@@ -265,7 +265,7 @@ const CodingStatsSection = async () => {
               ? "Live data, refreshed hourly"
               : `Last updated: ${CODECHEF.updatedOn}`}
           </p>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {codechef.stats.map(({ label, value }) => (
               <div
                 key={label}
@@ -278,6 +278,16 @@ const CodingStatsSection = async () => {
               </div>
             ))}
           </div>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {CODECHEF.badges.map((badge) => (
+              <li
+                key={badge}
+                className="rounded-lg border border-[#26324B] bg-[#131C31] px-3 py-2 text-sm text-[#F1F5F9]"
+              >
+                {badge}
+              </li>
+            ))}
+          </ul>
           <a
             href={CODECHEF.profile}
             target="_blank"

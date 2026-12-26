@@ -49,18 +49,23 @@ export async function getCodechefStats(): Promise<CodeChefStatsResult> {
       return fallback;
     }
 
+    const liveValues: Record<string, string> = {
+      Rating: String(currentRating),
+      Stars: `${getStars(currentRating)}★`,
+      Contests: String(totalContests),
+      "Problems solved": String(totalSolved),
+    };
+
     return {
       live: true,
-      stats: [
-        { label: "Rating", value: String(currentRating) },
-        { label: "Stars", value: `${getStars(currentRating)}★` },
-        { label: "Contests", value: String(totalContests) },
-        { label: "Problems solved", value: String(totalSolved) },
-      ],
+      stats: CODECHEF.stats.map((stat) => ({
+        ...stat,
+        value: liveValues[stat.label] ?? stat.value,
+      })),
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    console.error("Could not load CodeChef stats:", message);
+    console.warn("CodeChef stats unavailable; using fallback:", message);
     return fallback;
   }
 }
