@@ -107,6 +107,7 @@ const Footer = () => {
     { href: "/about", label: "About" },
     { href: "/blog", label: "Blog" },
     { href: "/#video-resume", label: "Video Resume" },
+    { href: "/#coding-stats", label: "Coding Stats" },
     { href: "/contact", label: "Contact" },
   ];
 
@@ -206,9 +207,6 @@ const Footer = () => {
         <div className="pt-6 md:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-white/20 text-[10px] md:text-[11px] lg:text-xs tracking-widest uppercase">
             &copy; {currentYear} Emon Hossain Hira. All rights reserved.
-          </p>
-          <p className="text-white/20 text-[10px] md:text-[11px] lg:text-xs tracking-widest uppercase">
-            Built with MERN Stack &bull; Next.js
           </p>
         </div>
       </div>
